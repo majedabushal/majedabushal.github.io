@@ -2,929 +2,206 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الرياضيات الذكية | Smart Math</title>
-<meta name="description" content="مبادرة مدرسية تفاعلية: تحديات وألعاب واختبارات رياضيات لجميع المراحل الدراسية.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233b4cca'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white'%3E∑%3C/text%3E%3C/svg%3E">
-<style>:root{--bg:#f3f5fb;--ink:#101a3a;--mut:#5a6385;--pri:#3b4cca;--pri-d:#2b3aa3;--acc:#f0a202;--ok:#0e8f7e;--no:#c2410c;--card:#fff;--line:#dde2f1;--r:14px}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px;background-attachment:fixed}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{line-height:1.35;margin:.2em 0 .4em}
-.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.6rem 1rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:.6rem;font-size:1.1rem}
-.logo{display:grid;place-items:center;width:2.2rem;height:2.2rem;background:var(--pri);color:#fff;border-radius:50% 50% 50% 8px;font-size:1.3rem}
-#nav{display:flex;gap:.25rem;overflow-x:auto;flex:1;order:3;min-width:100%;padding-bottom:2px;scrollbar-width:thin}
-#nav a{white-space:nowrap;padding:.3rem .8rem;border-radius:999px;color:var(--mut);font-size:.92rem}
-#nav a:hover{background:#e9ecfa}
-#nav a[aria-current]{background:var(--pri);color:#fff}
-.pts{margin-inline-start:auto;font-weight:700;background:#fff7e0;border:1px solid #f3d98b;padding:.2rem .8rem;border-radius:999px}
-.pts small{font-weight:400;color:var(--mut)}
-main{max-width:1050px;margin:0 auto;padding:1.2rem 1rem 3rem;outline:0}
-footer{text-align:center;color:var(--mut);padding:1.5rem 1rem;font-size:.9rem;border-top:1px solid var(--line);background:#fff}
-.hero{position:relative;overflow:hidden;border-radius:24px;background:var(--ink);color:#fff;padding:2.4rem 1.4rem;margin-bottom:1.5rem;animation:rise .7s ease both}
-.hero .geo{position:absolute;inset-inline-start:-20px;top:0;height:100%;width:60%;opacity:.55;pointer-events:none}
-.hin{position:relative;max-width:560px;margin-inline-start:auto}
-.hin h1{font-size:clamp(2rem,6vw,3.2rem);margin:.3rem 0}
-.hin h1 small{display:block;font-size:.45em;font-weight:400;color:#aab3e8;direction:ltr;text-align:right}
-.slogan{font-size:1.15rem;color:#ffd978}
-.tag{display:inline-block;background:rgba(255,255,255,.12);border-radius:8px;padding:.1rem .7rem;font-size:.85rem}
-.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--pri);color:#fff;padding:.55rem 1.3rem;border-radius:10px;transition:background .2s,transform .1s}
-.btn:hover{background:var(--pri-d)}.btn:active{transform:scale(.97)}
-.btn.big{background:var(--acc);color:#1b1400;padding:.75rem 1.8rem;font-size:1.1rem;margin-top:.6rem}
-.btn.big:hover{background:#ffb71f}
-.btn.ghost{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
-button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:1rem}
-.card.link,.card.stage{display:block;text-align:start;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
-.card.link:hover,.card.stage:hover{border-color:var(--pri);transform:translateY(-3px)}
-.card.sel{border:2px solid var(--pri);background:#f0f2ff}
-.card.center{text-align:center}
-.card h3{margin:.2rem 0}.card p{margin:.2rem 0;color:var(--mut)}
-.card .q{color:var(--ink)}
-.big{font-size:2rem;display:block;line-height:1.3}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1rem}
-.grid .card,.grid3 .card{margin:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-bottom:1.5rem}
-.stat{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:var(--r);padding:.6rem 1rem}
-.stat b{display:block;font-size:1.6rem}.stat span{color:var(--mut);font-size:.9rem}
-.ph{font-size:1.8rem;margin-top:.4rem}
-.sub{color:var(--mut);margin-top:0}
-.chipl{display:inline-block;background:#e9ecfa;color:var(--pri-d);padding:.1rem .8rem;border-radius:999px;font-size:.9rem;margin-bottom:.6rem}
-h2{margin-top:1.6rem}
-.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;font-family:Consolas,"Courier New",monospace;letter-spacing:.02em}
-.q{font-size:1.2rem;margin:.3rem 0 .8rem}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin:.5rem 0}
-.opts.row{display:flex;flex-wrap:wrap}
-.opt,.chip{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.6rem .8rem;color:var(--ink);transition:border-color .15s,background .15s}
-.opt:hover:not(:disabled),.chip:hover:not(:disabled){border-color:var(--pri)}
-.opt.pick{border-color:var(--pri);background:#eef0ff}
-.opt.good{background:#dcf5ef;border-color:var(--ok)}
-.opt.bad{background:#fde8dc;border-color:var(--no)}
-.chip{padding:.4rem 1rem}.chip:disabled{opacity:.4}
-.chip.on{display:inline-block;background:var(--pri);color:#fff;border-color:var(--pri);margin:0 .2rem}
-.seq{min-height:2.6rem;border:2px dashed var(--line);border-radius:10px;padding:.3rem;margin:.5rem 0;direction:rtl}
-.inp,select{font:inherit;padding:.5rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:0;max-width:100%}
-.inp{width:11rem;text-align:center}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.4rem 0}
-.fb{min-height:1.5rem;margin:.5rem 0}.fb.ok{color:var(--ok);font-weight:600}.fb.no{color:var(--no)}.fb.warn{color:#a16207}
-.form label{display:block;font-weight:600;margin:.6rem 0 .2rem}.form select{width:100%;max-width:340px;display:block;margin-bottom:.6rem}
-.prog{height:10px;background:#e7eaf6;border-radius:99px;overflow:hidden;margin:.4rem 0 .8rem}
-.prog span{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));border-radius:99px;transition:width .5s}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.done{color:var(--ok);font-weight:700}
-.tg{display:inline-block;font-size:.8rem;background:#eef0ff;color:var(--pri-d);border-radius:6px;padding:0 .6rem}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
-.bdg{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem;text-align:center}
-.bdg span{font-size:2rem;display:block}.bdg small{color:var(--mut)}
-.bdg.lock{opacity:.5;filter:grayscale(1)}
-.log{list-style:none;padding:0;margin:0}.log li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
-.rev.okb{border-inline-start:5px solid var(--ok)}.rev.nob{border-inline-start:5px solid var(--no)}
-.hud{display:flex;justify-content:space-around;font-size:1.3rem;margin-bottom:.5rem}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;max-width:460px;margin:.6rem auto}
-.mc{aspect-ratio:1;font:inherit;font-size:1.1rem;font-weight:700;border:0;border-radius:12px;cursor:pointer;background:var(--pri);color:#fff;direction:ltr}
-.mc.up{background:#fff;color:var(--ink);border:2px solid var(--pri)}.mc.ok{background:#dcf5ef;color:var(--ok);border:2px solid var(--ok)}
-.shake{animation:sh .3s}
-#toast{position:fixed;bottom:1rem;inset-inline:1rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;z-index:50;pointer-events:none}
-#toast .t{background:var(--ink);color:#fff;padding:.5rem 1.2rem;border-radius:12px;animation:rise .3s ease both;box-shadow:0 6px 20px rgba(16,26,58,.3)}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
-@media(max-width:600px){.hero{padding:1.6rem 1rem}.hero .geo{width:100%;opacity:.25}.hin{margin:0}.mem{grid-template-columns:repeat(3,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* ===== حيوية الألعاب ===== */
-#gb{position:relative;overflow:hidden}
-.tbar{height:12px;background:#e7eaf6;border-radius:99px;overflow:hidden;margin:.4rem 0}
-.tbar span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,var(--acc),var(--ok));background-size:300% 100%;background-position:100% 0;transition:width 1s linear}
-.eq{font-size:2.4rem;text-align:center;margin:1rem auto;display:block}
-.opt.yes,.opt.no{font-size:1.4rem;padding:1rem;font-weight:700}
-.opt.yes{border-color:var(--ok)}.opt.no{border-color:var(--no)}
-.therm{height:16px;background:#e7eaf6;border-radius:99px;overflow:hidden;margin:.6rem 0}
-.therm span{display:block;height:100%;width:0;background:linear-gradient(90deg,#60a5fa,#f59e0b,#ef4444);transition:width .4s}
-.tower{display:flex;align-items:flex-end;justify-content:center;gap:6px;min-height:130px;margin:.6rem 0;border-bottom:4px solid var(--ink)}
-.blk{display:flex;align-items:flex-start;justify-content:center;padding-top:6px;min-width:46px;background:linear-gradient(var(--pri),var(--pri-d));color:#fff;border-radius:8px 8px 0 0;animation:rise .3s ease both}
-.track{position:relative;height:44px;border-bottom:2px dashed var(--line);margin:.5rem 0}
-.rk{position:absolute;bottom:0;inset-inline-start:0;font-size:2rem;transition:inset-inline-start .4s}
-.fl{position:absolute;top:35%;font-weight:800;font-size:1.8rem;color:var(--acc);text-shadow:0 1px 0 #fff;animation:flt .9s ease-out forwards;pointer-events:none}
-@keyframes flt{to{transform:translateY(-70px);opacity:0}}
-.cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cf i{position:absolute;top:-16px;width:8px;height:14px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:.8}}
-/* ===== هوية جديدة: أجواء لعبة ===== */
-:root{--bg:#f5f1ff;--ink:#1e1b4b;--mut:#5b5590;--pri:#7c3aed;--pri-d:#5b21b6;--acc:#fbbf24;--ok:#10b981;--no:#f43f5e;--line:#e4dcff;--r:18px}
-body{background:radial-gradient(circle at 15% 0,#ddd0ff,transparent 45%),radial-gradient(circle at 95% 25%,#cdeeff,transparent 40%),#f5f1ff;background-attachment:fixed}
-.top{background:linear-gradient(90deg,#1e1b4b,#4c1d95);border:0;color:#fff}
-.brand{color:#fff}.logo{background:var(--acc);color:#3b2300;box-shadow:0 3px 0 #b45309}
-#nav a{color:#d6cfff}#nav a:hover{background:rgba(255,255,255,.14)}
-#nav a[aria-current]{background:var(--acc);color:#2b1a00;font-weight:700}
-.pts{background:#2b2467;border-color:#6d5bd0;color:#ffd75e}.pts small{color:#cfc8ff}
-.xp{display:block;height:5px;background:#4a3f9c;border-radius:9px;margin-top:2px;overflow:hidden}.xp b{display:block;height:100%;background:var(--acc);transition:width .5s}
-.hero{background:linear-gradient(135deg,#4c1d95,#7c3aed 55%,#0ea5e9);display:flex;flex-wrap:wrap;align-items:center;gap:1rem;box-shadow:0 8px 0 #3b1580}
-.hero .geo{inset-inline-start:auto;inset-inline-end:-10px;opacity:.35}
-.hin{margin:0;flex:1;min-width:260px}
-.slogan{color:#ffe08a}
-.mas{order:2;position:relative;text-align:center;margin:0 auto}
-.mc-s{display:block;margin:0 auto;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.bub{--bb:#fff;background:var(--bb);color:var(--ink)!important;border-radius:16px;padding:.4rem .9rem;font-size:.9rem;max-width:210px;margin:.4rem auto;position:relative}
-.bub:before{content:'';position:absolute;top:-8px;left:50%;border:8px solid transparent;border-top:0;border-bottom-color:var(--bb);transform:translateX(-50%)}
-.center .bub,.card .bub{--bb:#efe8ff}
-.btn{border-radius:14px;box-shadow:0 4px 0 var(--pri-d)}
-.btn:hover{background:#6d28d9}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri-d)}
-.btn.big{background:var(--acc);color:#2b1a00;box-shadow:0 5px 0 #b45309}
-.btn.big:hover{background:#fcd34d}
-.btn.ghost{background:#fff;color:var(--pri-d);border:2px solid #cbbcff;box-shadow:0 4px 0 #d9d0ff}
-.btn:disabled{opacity:.6}
-.card{border:2px solid var(--line);border-radius:var(--r);box-shadow:0 4px 0 var(--line)}
-.card.link:hover,.card.stage:hover{border-color:var(--pri);box-shadow:0 4px 0 #cbbcff}
-.card.sel{background:#f3ecff;border-color:var(--pri)}
-.ico{display:inline-grid;place-items:center;width:3.3rem;height:3.3rem;border-radius:16px;background:var(--c);font-size:1.7rem;box-shadow:0 4px 0 rgba(0,0,0,.22);margin-bottom:.3rem}
-.stat{border-inline-start:0;border-top:5px solid var(--acc);box-shadow:0 3px 0 var(--line)}
-.stat b{color:var(--pri-d)}
-.opt,.chip{border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;font-weight:600}
-.opt:hover:not(:disabled),.chip:hover:not(:disabled){border-color:var(--pri);transform:translateY(-1px)}
-.opt.pick{background:#f1e9ff;border-color:var(--pri)}
-.chip.on{background:var(--pri);border-color:var(--pri-d)}
-.prog{height:14px}.prog span{background:linear-gradient(90deg,var(--pri),#0ea5e9,var(--acc))}
-.tg,.chipl{background:#efe8ff;color:var(--pri-d)}
-.tbar span{background:linear-gradient(90deg,#f43f5e,var(--acc),var(--ok))}
-.blk{background:linear-gradient(#8b5cf6,var(--pri-d))}
-.mc{background:linear-gradient(135deg,var(--pri),#0ea5e9);box-shadow:0 4px 0 var(--pri-d);border-radius:14px}
-.mc.up{background:#fff;border-color:var(--pri)}
-.qrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem;padding:.35rem 0}.qrow .prog{flex:0 0 100%;margin:.2rem 0}
-.seqrow{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;direction:ltr;margin:1rem 0}
-.cell{min-width:3.2rem;padding:.6rem .8rem;text-align:center;background:#fff;border:2px solid #d9d0ff;border-bottom-width:5px;border-radius:14px;font-size:1.3rem}
-.cell.hole{background:var(--acc);border-color:#d97706;color:#3b2300;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{transform:scale(1.08)}}
-.lvlup{position:fixed;inset:0;background:rgba(30,27,75,.78);display:grid;place-items:center;z-index:100;cursor:pointer}
-.lvbox{background:#fff;border-radius:24px;padding:1.5rem 2.2rem;text-align:center;animation:rise .4s ease both;border-bottom:8px solid var(--acc)}
-.cert{border:6px double var(--acc);border-radius:18px;padding:1.5rem;text-align:center;background:linear-gradient(#fffdf5,#fff3c4);margin-bottom:.8rem}
-.cert h1{color:var(--pri-d);margin:.2rem}
-@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;inset:0;margin:0}}
-/* ===== تسجيل الدخول ===== */
-.guest #nav,.guest #pts{display:none}
-.auth{max-width:420px;margin:1rem auto;text-align:center}
-.auth .inp{width:100%;margin:.3rem 0;text-align:start}
-.tabs{display:flex;gap:.5rem;margin:.8rem 0}.tabs .btn{flex:1}
+<title>قَرار | QARAR — معاينة</title>
+<meta name="claude:search" content="معاينة تفاعلية عربية لمحاكاة «قَرار» للمواطنة المسؤولة. يعيش المستخدم يومًا افتراضيًا ويتخذ قرارات في مواقف يومية، ثم يحصل على تقرير بخمسة أبعاد ومخطط راداري وصورة PNG. مظهر سينمائي ليلي يشبه واجهات الألعاب القصصية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#090B16;--v:#211B3D;--p:#9475F5;--t:#43D9CE;--s:#E8E5F2;--m:#343149;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;height:100%;background:var(--n);color:var(--s);font-family:Alexandria,Tahoma,"Segoe UI",sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+#app{position:relative;min-height:100%;display:flex;flex-direction:column}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:3px;width:0;background:linear-gradient(90deg,var(--t),var(--p));transition:width .8s;z-index:5}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;transition:background 1s}
+.bg svg{position:absolute;bottom:0;left:0;width:100%;height:60%}
+.bg.top svg{height:100%;top:0}
+.city{background:linear-gradient(#090B16 20%,#211B3D)}
+.digital{background:linear-gradient(160deg,#090B16,#0f2447 65%,#211B3D)}
+.res{background:linear-gradient(#090B16 10%,#0a3a40)}
+.duty{background:linear-gradient(#211B3D,#4a3478 75%,#9475F5)}
+.intro{background:radial-gradient(60% 40% at 70% 20%,#9475F533,transparent),linear-gradient(#090B16 25%,#211B3D)}
+.w{animation:tw 4s infinite alternate}@keyframes tw{from{opacity:.15}to{opacity:.95}}
+.st{animation:fall 6s linear infinite}@keyframes fall{from{transform:translateY(-120px)}to{transform:translateY(520px)}}
+.rp{transform-box:fill-box;transform-origin:center;animation:rip 6s ease-out infinite}@keyframes rip{from{transform:scale(.2);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.rays{transform-origin:500px 330px;animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.moon{animation:glow 5s ease-in-out infinite alternate}@keyframes glow{to{opacity:.55}}
+.scr{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 22px 40px;max-width:760px;width:100%;margin:0 auto;animation:in .7s both}
+@keyframes in{from{opacity:0;filter:blur(8px)}}
+.big{font-weight:800;font-size:clamp(76px,22vw,150px);line-height:1;margin:0;letter-spacing:-2px;background:linear-gradient(120deg,var(--s) 30%,var(--p) 60%,var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
+.en{font-weight:300;letter-spacing:.7em;color:var(--t);font-size:14px;margin:6px 0 22px}
+.slogan{font-size:20px;font-weight:600;margin:0 0 14px}
+.lead{max-width:34ch;line-height:2;color:#e8e5f2cc;font-weight:300;margin:0 0 30px}
+.btn{border:0;border-radius:3px 22px 3px 22px;padding:14px 26px;font-weight:600;font-size:17px;margin:0 0 12px;display:block;min-width:200px;text-align:center}
+.pri{background:linear-gradient(120deg,var(--p),var(--t));color:var(--n);box-shadow:0 0 28px #9475F566}
+.sec{background:#34314988;border:1px solid #9475F566;backdrop-filter:blur(6px)}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:12px;color:#e8e5f299;margin-top:18px}
+input{width:100%;background:#09 0B16cc;background:#090B16cc;border:0;border-bottom:2px solid var(--p);color:var(--s);font:inherit;font-size:20px;padding:12px 4px;margin:10px 0 20px}
+.rules{list-style:none;padding:0;margin:0 0 26px}
+.rules li{padding:9px 14px 9px 0;border-right:2px solid var(--t);margin:0 0 10px;line-height:1.8;background:linear-gradient(270deg,#9475F522,transparent)}
+.rules li:nth-child(even){margin-right:22px;border-color:var(--p)}
+.tag{display:flex;justify-content:space-between;color:var(--t);font-size:14px;margin-bottom:18px}
+.tag b{color:var(--s);font-weight:300}
+h2{font-size:clamp(34px,9vw,56px);font-weight:800;margin:0 0 14px;line-height:1.2}
+.story{font-size:19px;line-height:2.1;font-weight:300;margin:0 0 26px;max-width:36ch}
+.story span{opacity:0;animation:wd .6s forwards}@keyframes wd{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.paths{display:flex;flex-direction:column;gap:14px}
+.path{background:linear-gradient(270deg,#211B3Dee,#21 1B3D44);background:linear-gradient(270deg,#211B3Dee,#211B3D44);border:0;border-right:3px solid var(--p);padding:16px 18px;text-align:right;line-height:1.8;font-size:16px;opacity:0;animation:pin .6s forwards;transition:.25s;border-radius:2px 18px 18px 2px}
+.path:nth-child(2){margin-right:26px;border-color:var(--t)}.path:nth-child(3){margin-right:10px}
+.path:hover,.path:focus-visible{border-right-width:8px;background:#34314999;transform:translateX(-6px)}
+@keyframes pin{from{opacity:0;transform:translateX(30px)}to{opacity:1}}
+.out{border-right:3px solid var(--t);padding:6px 18px 6px 0;animation:in .6s both}
+.out h3{margin:0 0 8px;font-size:15px;color:var(--t);font-weight:600}
+.out p{line-height:2;margin:0 0 14px;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:#43D9CE22;color:var(--t);border-radius:99px;padding:3px 12px;font-size:13px}
+.ch{position:relative;z-index:2;text-align:center}
+.ch .big{font-size:clamp(60px,18vw,110px)}
+.flash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#43D9CE55,transparent 60%);animation:fl .8s forwards}@keyframes fl{from{opacity:1}to{opacity:0}}
+.res .x{}
+.title{font-size:clamp(38px,11vw,68px);font-weight:800;margin:0 0 6px;line-height:1.15;background:linear-gradient(120deg,var(--s),var(--t));-webkit-background-clip:text;background-clip:text;color:transparent}
+.radar{width:100%;max-width:340px;margin:8px auto 0;display:block;overflow:visible}
+.radar polygon.v{fill:#43D9CE33;stroke:var(--t);stroke-width:2;stroke-dasharray:1200;animation:dr 2.2s ease-out both}@keyframes dr{from{stroke-dashoffset:1200;fill-opacity:0}}
+.radar text{fill:var(--s);font-size:11px;font-family:inherit}
+.cols{display:grid;grid-template-columns:1fr;gap:18px;margin:20px 0}
+.cols h4{margin:0 0 6px;color:var(--p);font-weight:600}.cols p{margin:0;line-height:1.9;font-weight:300}
+.log{font-size:14px;line-height:1.9;color:#e8e5f2cc;margin:0 0 22px;padding:0;list-style:none}
+.log li{border-right:2px solid var(--m);padding-right:12px;margin-bottom:6px}
+.sheet{position:fixed;inset:0;z-index:9;background:#090B16f2;overflow:auto;padding:30px 22px;animation:in .4s both}
+.sheet>div{max-width:620px;margin:0 auto}
+.sheet h3{color:var(--t);margin:18px 0 4px}.sheet p{margin:0;line-height:1.9;font-weight:300}
+.sheet img{width:100%;border-radius:10px;margin:14px 0}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}.scr{padding-top:50px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.story span,.path{opacity:1}}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/home"><span class="logo">∑</span><b>الرياضيات الذكية</b></a>
-  <div class="pts" id="pts"></div>
-  <button class="chipl" id="out" hidden style="border:0;cursor:pointer;font:inherit;margin:0"></button>
-  <nav id="nav" aria-label="التنقل الرئيسي"></nav>
-</header>
-<main id="main" tabindex="-1"><noscript>يحتاج هذا الموقع إلى تفعيل JavaScript ليعمل.</noscript></main>
-<div id="toast" role="status" aria-live="polite"></div>
-<footer>الرياضيات الذكية — مبادرة مدرسية · يُحفظ تقدمك على هذا الجهاز فقط</footer>
-<script>'use strict';
-/* بنك المحتوى. الرموز بين علامتي ` تُعرض كمعادلة من اليسار لليمين.
-   أنواع التحديات: input (إدخال) | choice (اختيار) | order (ترتيب) | fill (إكمال الفراغ) */
-const C = (k, t, q, a, o, e) => ({ k, t, q, a, o, e });
-
-const CH = {
-  p: [
-    C('سرعة ودقة', 'input', '`25 + 38 = ?`', 63, 0, '25 + 38 = 25 + 40 − 2 = 63'),
-    C('اكتشف النمط', 'input', 'كل عدد ضعف السابق: `3 , 6 , 12 , ?`', 24, 0, 'نضرب في 2 في كل مرة.'),
-    C('أكمل المتتالية', 'input', '`100 , 90 , 80 , ?`', 70, 0, 'ننقص 10 في كل مرة.'),
-    C('اكتشف الخطأ', 'choice', 'أي عملية فيها خطأ؟', 2, ['`7 × 8 = 56`', '`9 × 6 = 54`', '`6 × 7 = 48`', '`8 × 8 = 64`'], 'الصحيح: 6 × 7 = 42'),
-    C('لغز منطقي', 'input', 'عدد إذا أضفنا إليه 7 صار الناتج 15. ما هو العدد؟', 8, 0, '15 − 7 = 8'),
-    C('رتّب الأعداد', 'order', 'رتّب الأعداد من الأصغر إلى الأكبر:', ['12', '30', '45', '78'], ['45', '12', '78', '30'], 'نقارن العشرات ثم الآحاد.'),
-    C('أكمل الفراغ', 'fill', '`6 × ___ = 42`', 7, 0, '42 ÷ 6 = 7')
-  ],
-  m: [
-    C('سرعة ودقة', 'input', '`15% من 240 = ?`', 36, 0, '10% = 24 و5% = 12 فالمجموع 36'),
-    C('اكتشف النمط', 'input', '`2 , 6 , 18 , 54 , ?`', 162, 0, 'نضرب في 3 في كل مرة.'),
-    C('أكمل المتتالية', 'input', '`1 , 4 , 9 , 16 , ?`', 25, 0, 'مربعات الأعداد: 5² = 25'),
-    C('اكتشف الخطأ', 'choice', 'أي معادلة خاطئة؟', 2, ['`3/4 = 0.75`', '`20% من 50 = 10`', '`2³ = 6`', '`√81 = 9`'], '2³ = 2×2×2 = 8'),
-    C('مسألة استنتاج', 'input', 'مستطيل محيطه 30 سم وطوله 9 سم. كم سنتيمترًا عرضه؟', 6, 0, '2 × (9 + ع) = 30 ⇒ ع = 6'),
-    C('رتّب الأعداد', 'order', 'رتّب من الأصغر إلى الأكبر:', ['1/4', '0.5', '0.6', '3/4'], ['0.5', '3/4', '1/4', '0.6'], 'نحوّلها: 0.25 ، 0.5 ، 0.6 ، 0.75'),
-    C('أكمل الفراغ', 'fill', '`3x + 5 = 20` ⇒ `x = ___`', 5, 0, '3x = 15 ⇒ x = 5')
-  ],
-  s: [
-    C('سرعة ودقة', 'input', '`(−3)² + 4×2 = ?`', 17, 0, '9 + 8 = 17'),
-    C('اكتشف النمط', 'input', '`1 , 1 , 2 , 3 , 5 , 8 , ?`', 13, 0, 'كل حد هو مجموع الحدين السابقين.'),
-    C('أكمل المتتالية', 'input', '`3 , 7 , 15 , 31 , ?`', 63, 0, 'الحد التالي = ضعف السابق + 1'),
-    C('اكتشف الخطأ', 'choice', 'أي متطابقة خاطئة؟', 2, ['`(a+b)² = a²+2ab+b²`', '`log 100 = 2`', '`(a+b)² = a²+b²`', '`sin 30° = 0.5`'], 'ينقص الحد 2ab'),
-    C('مسألة استنتاج', 'input', 'مجموع عددين 20 وحاصل ضربهما 91. ما العدد الأكبر؟', 13, 0, '7 + 13 = 20 و7 × 13 = 91'),
-    C('رتّب الأعداد', 'order', 'رتّب من الأصغر إلى الأكبر:', ['1.4', '√2', '1.5', 'π/2'], ['1.5', 'π/2', '1.4', '√2'], '1.4 < √2 ≈ 1.414 < 1.5 < π/2 ≈ 1.571'),
-    C('أكمل الفراغ', 'fill', 'إذا كان `x² − 5x + 6 = 0` و `x > 2` فإن `x = ___`', 3, 0, '(x−2)(x−3) = 0')
-  ]
-};
-
-const T1 = 'العمليات والجبر', T2 = 'الهندسة', T3 = 'النسب والكسور';
-/* [الموضوع، السؤال، الخيارات، رقم الإجابة الصحيحة] */
-const QZ = {
-  p: [
-    [T1, '`48 + 27 = ?`', ['65', '75', '74', '85'], 1],
-    [T1, '`9 × 6 = ?`', ['54', '56', '63', '45'], 0],
-    [T1, '`100 − 36 = ?`', ['74', '64', '66', '54'], 1],
-    [T1, '`72 ÷ 8 = ?`', ['8', '9', '7', '6'], 1],
-    [T1, '`15 + 15 + 15 = ?`', ['30', '40', '45', '60'], 2],
-    [T2, 'كم عدد أضلاع المثلث؟', ['3', '4', '5', '6'], 0],
-    [T2, 'ما محيط مربع طول ضلعه 5 سم؟', ['10 سم', '20 سم', '25 سم', '15 سم'], 1],
-    [T2, 'أي شكل له 4 أضلاع متساوية وزوايا قائمة؟', ['المثلث', 'المربع', 'الدائرة', 'الخماسي'], 1],
-    [T2, 'كم زاوية قائمة في المستطيل؟', ['2', '3', '4', '0'], 2],
-    [T2, 'ما مساحة مستطيل أبعاده 6 سم و4 سم؟', ['10', '20', '24', '28'], 2],
-    [T3, 'ما نصف العدد 50؟', ['20', '25', '30', '100'], 1],
-    [T3, '`1/2 + 1/2 = ?`', ['1', '1/4', '2', '1/2'], 0],
-    [T3, 'ما ربع العدد 20؟', ['4', '5', '10', '8'], 1],
-    [T3, 'أي الكسور أكبر؟', ['1/2', '1/4', '1/8', '1/3'], 0],
-    [T3, 'ثمن 3 أقلام 9 ريالات. كم ثمن القلم الواحد؟', ['2 ريال', '3 ريال', '4 ريال', '6 ريال'], 1]
-  ],
-  m: [
-    [T1, '`(−8) + 15 = ?`', ['−7', '7', '23', '−23'], 1],
-    [T1, '`2⁵ = ?`', ['10', '25', '32', '16'], 2],
-    [T1, '`3 + 4 × 5 = ?`', ['35', '23', '27', '60'], 1],
-    [T1, '`√144 = ?`', ['11', '12', '14', '72'], 1],
-    [T1, '`(−6) × (−4) = ?`', ['−24', '24', '10', '−10'], 1],
-    [T2, 'ما مجموع زوايا المثلث؟', ['90°', '180°', '360°', '270°'], 1],
-    [T2, 'ما مساحة دائرة نصف قطرها 7 سم؟ (π ≈ 22/7)', ['44', '154', '49', '22'], 1],
-    [T2, 'ما مساحة مثلث قاعدته 10 وارتفاعه 6؟', ['60', '30', '16', '36'], 1],
-    [T2, 'ما مجموع زوايا الشكل الرباعي؟', ['180°', '360°', '270°', '540°'], 1],
-    [T2, 'ما محيط مستطيل بعداه 8 و5؟', ['13', '26', '40', '18'], 1],
-    [T3, 'ما `25%` من 80؟', ['20', '25', '40', '16'], 0],
-    [T3, 'ما قيمة `3/4` عشريًا؟', ['0.34', '0.75', '0.5', '0.25'], 1],
-    [T3, 'سلعة بـ 150 ريالًا عليها خصم 20%. كم سعرها بعد الخصم؟', ['120', '130', '30', '170'], 0],
-    [T3, 'ما أبسط صورة للنسبة `12 : 18`؟', ['2 : 3', '3 : 4', '1 : 2', '4 : 5'], 0],
-    [T3, 'العدد `0.6` يساوي كسر؟', ['3/5', '6/5', '1/6', '2/3'], 0]
-  ],
-  s: [
-    [T1, 'حل المعادلة `2x − 7 = 9`', ['x = 1', 'x = 8', 'x = 16', 'x = −1'], 1],
-    [T1, '`(x+3)(x−3) = ?`', ['x²+9', 'x²−9', 'x²−6x+9', 'x²+6x−9'], 1],
-    [T1, '`log₂ 8 = ?`', ['2', '3', '4', '8'], 1],
-    [T1, '`5! = ?`', ['25', '60', '120', '720'], 2],
-    [T1, '`|−7| + |3| = ?`', ['4', '10', '−4', '−10'], 1],
-    [T2, '`sin 90° = ?`', ['0', '1', '0.5', '−1'], 1],
-    [T2, 'ما المسافة بين النقطتين `(0,0)` و `(3,4)`؟', ['5', '7', '25', '1'], 0],
-    [T2, 'حجم أسطوانة نصف قطرها 3 وارتفاعها 10 هو:', ['30π', '90π', '60π', '19π'], 1],
-    [T2, 'ميل المستقيم المار بالنقطتين `(1,2)` و `(3,6)`؟', ['1', '2', '3', '4'], 1],
-    [T2, 'مجموع زوايا المضلع السداسي؟', ['540°', '720°', '900°', '360°'], 1],
-    [T3, 'المتوسط الحسابي للأعداد `4 , 8 , 12`؟', ['6', '8', '10', '12'], 1],
-    [T3, 'ارتفع سعر من 200 إلى 250 ريالًا. نسبة الزيادة؟', ['20%', '25%', '50%', '5%'], 1],
-    [T3, 'احتمال ظهور عدد زوجي عند رمي نرد؟', ['1/6', '1/3', '1/2', '2/3'], 2],
-    [T3, 'إذا كان `x : y = 2 : 3` و `x + y = 20` فإن x يساوي؟', ['6', '8', '12', '10'], 1],
-    [T3, 'وسيط القيم `3 , 9 , 5 , 1 , 7`؟', ['3', '5', '7', '9'], 1]
-  ]
-};
-
-/* مواقف الرياضيات في حياتنا */
-const LIFE = [
-  { ic: '🛍️', ti: 'التسوق والخصومات', t: 'input', q: 'حذاء سعره 240 ريالًا وعليه خصم 25%. كم ريالًا ستدفع؟', a: 180, e: 'الخصم = 240 × 0.25 = 60 ثم 240 − 60 = 180' },
-  { ic: '💰', ti: 'إدارة المصروف', t: 'input', q: 'مصروفك الأسبوعي 70 ريالًا وتصرف 40% منه على الوجبات. كم ريالًا يتبقى لك؟', a: 42, e: 'يتبقى 60% = 70 × 0.6 = 42' },
-  { ic: '🗺️', ti: 'قياس المسافات', t: 'input', q: 'مقياس الخريطة `1 سم : 5 كم`، والمسافة بين مدينتين على الخريطة 8 سم. كم كيلومترًا المسافة الفعلية؟', a: 40, e: '8 × 5 = 40 كم' },
-  { ic: '⏱️', ti: 'الوقت والسرعة', t: 'input', q: 'قطعت سيارة 180 كم في ساعتين ونصف. ما سرعتها بالكيلومتر في الساعة؟', a: 72, e: 'السرعة = المسافة ÷ الزمن = 180 ÷ 2.5 = 72' },
-  { ic: '🏗️', ti: 'الهندسة في المباني', t: 'input', q: 'غرفة مستطيلة بعداها 5 م و4 م، وتريد تغطية أرضها ببلاط مساحة القطعة 0.5 م². كم قطعة تحتاج؟', a: 40, e: 'المساحة 20 م² ثم 20 ÷ 0.5 = 40' },
-  { ic: '🍚', ti: 'النسب والتناسب في الطبخ', t: 'input', q: 'وصفة تكفي 4 أشخاص وتحتاج 300 جم أرز. كم جرامًا تحتاج لـ 10 أشخاص؟', a: 750, e: 'لكل شخص 75 جم ثم 75 × 10 = 750' },
-  { ic: '💻', ti: 'الرياضيات في الذكاء الاصطناعي', t: 'input', q: 'صنّف نموذج ذكاء اصطناعي 200 صورة بدقة 90%. كم صورة صنّفها بشكل خاطئ؟', a: 20, e: 'الخطأ 10% من 200 = 20 صورة' }
+<div id="bar"></div>
+<main id="app"></main>
+<script>
+const DIM={s:'المسؤولية الاجتماعية',d:'الوعي الرقمي',r:'احترام الأنظمة',e:'المحافظة على الموارد',t:'التفكير المسؤول'};
+const CH={1:{n:'المدينة',k:'city'},2:{n:'العالم الرقمي',k:'digital'},4:{n:'الموارد',k:'res'},5:{n:'المسؤولية',k:'duty'}};
+/* ملف البيانات: أضف موقفًا جديدًا هنا ويتولى المحرك الباقي. fx = نقاط الأبعاد، fl = علَم يؤثر في مشاهد لاحقة، v = نص إضافي حسب العلَم */
+const SC=[
+{c:1,title:'الحديقة',text:'تمرّ بحديقة عامة عند الغروب، فترى شخصًا يترك مخلفاته على العشب ثم يمضي في حديثه بهدوء.',o:[
+{t:'تكمل طريقك؛ ليس هذا شأنك.',fx:{s:0,r:0,t:0},out:'المكان بقي كما تركه الشخص، والموقف مرّ دون أثر. التجاهل لا يضرّ أحدًا فورًا، لكنه يعني أن الحديقة ستبقى على حالها حتى يأتي غيرك.'},
+{t:'تقترب بهدوء وتذكّره بلطف إن بدا الموقف آمنًا.',fx:{s:3,r:2,t:3},out:'الأسلوب المحترم يمنح الشخص فرصة ليصحّح تصرفه دون إحراج. تقدير السلامة أولًا جزء من القرار المسؤول، فإن لم يكن آمنًا فإبلاغ المسؤولين خيار مناسب.'},
+{t:'تصوّره وتنشر صورته ليراها الناس.',fx:{s:0,r:1,t:0},fl:'shame',out:'نشر صورة شخص دون إذنه قد يعرّضه للإساءة، ويحوّل ملاحظة بسيطة إلى تشهير. المخلفات بقيت مكانها، والخصوصية تضررت.'}]},
+{c:1,title:'المنحدر المسدود',text:'عند مدخل مرفق عام، يقف شخص على كرسي متحرك أمام منحدر سدّته دراجات متروكة، ويبدو أنه يحاول المرور.',o:[
+{t:'تمضي إلى وجهتك فقد يوجد أحد أقرب منك.',fx:{s:0,t:0},out:'ربما يصل غيرك، وربما لا. المواقف التي نظنها «شأن غيرنا» هي غالبًا التي تنتظر أول من يلاحظ.'},
+{t:'تسأله إن كان يرغب في مساعدة، ثم تتصرف بحسب ما يقوله.',fx:{s:3,r:1,t:3},out:'السؤال قبل المساعدة يحفظ كرامة الشخص ويجعله صاحب القرار. بعد ذلك تُبعد الدراجات وتبلّغ المسؤول عن المكان ليبقى المنحدر متاحًا.'},
+{t:'تدفع كرسيه مباشرة دون أن تسأل لتسرّع الأمر.',fx:{s:1,t:1},out:'النية طيبة لكن التصرف دون إذن قد يربكه ويسلبه استقلاله. المساعدة الجيدة تبدأ بالاستماع لما يحتاجه الشخص فعلًا.'}]},
+{c:2,title:'خبر عاجل',text:'تصلك رسالة في مجموعة عائلية: «عاجل! أُغلقت المدارس غدًا»، دون ذكر مصدر، ومعها طلب بإعادة الإرسال لأكبر عدد.',o:[
+{t:'تعيد نشرها فوراً؛ الأفضل أن يعرف الجميع مبكرًا.',fx:{d:0,t:0},out:'الخبر غير الموثق ينتشر أسرع من تصحيحه، وقد يربك أسرًا كثيرة. السرعة في النشر ليست دليلًا على الصحة.'},
+{t:'تبحث عن الخبر في حساب رسمي موثوق قبل أي خطوة.',fx:{d:3,t:3},out:'التحقق من المصدر هو أقوى خطوة في الوعي الرقمي. إن لم تجد تأكيدًا، فعدم النشر هو القرار الأسلم، ويمكنك إخبار المجموعة بأنك لم تجد ما يؤكد الخبر.'},
+{t:'ترسلها للآخرين مع عبارة «لا أعلم مدى صحتها».',fx:{d:1,t:1},out:'التحذير يخفّف الضرر قليلًا، لكن الرسالة تنتقل بصيغتها الأصلية وتصل لمن لا يقرأ التحذير. التحقق قبل الإرسال أفضل من الاعتذار بعده.'}]},
+{c:2,title:'صورة غير مأذونة',text:'يصلك مقطع يُتداول لشخص يعرفه بعض الناس، وقد صُوّر دون علمه في موقف محرج.',v:{shame:'تتذكر ما فعلته في الحديقة حين نشرت صورة شخص دون إذنه، والآن ترى مقطعًا مشابهًا يتنقل بين الأصدقاء. '},o:[
+{t:'تشاركه مع بعض أصدقائك؛ الجميع يفعل ذلك.',fx:{d:0,s:0},out:'كل مشاركة تزيد من انتشار ما قد يؤذي صاحبه. «الجميع يفعل» لا تجعل الفعل صحيحًا.'},
+{t:'لا تشاركه، وتبلّغ عن المحتوى وتنبّه من أرسله بلطف.',fx:{d:3,s:2,t:2},out:'احترام الخصوصية يعني أن تتوقف سلسلة الانتشار عندك. الإبلاغ عبر المنصة يساعد على إزالة المحتوى.'},
+{t:'تعلّق عليه بسخرية دون أن تعيد نشره.',fx:{d:1,s:0,t:1},out:'التعليق الساخر يمنح المحتوى حياة أطول ويضاعف الأذى لصاحبه، حتى لو لم تنشر الملف نفسه.'}]},
+{c:4,title:'الصنبور',text:'في دورة مياه عامة، ترى صنبورًا يسيل منه الماء بلا توقف، ولا أحد غيرك في المكان.',o:[
+{t:'تغلقه بنفسك وتغسل يديك كما جئت لتفعل.',fx:{e:3,t:2},out:'حركة صغيرة تحافظ على مورد مشترك. وإن كان العطل يمنع الإغلاق فالخطوة التالية إبلاغ المسؤولين.'},
+{t:'تتجاهله؛ المياه متوفرة والمكان ليس بيتك.',fx:{e:0,t:0},out:'المرافق العامة ملك للجميع، وما يضيع فيها يتحمل المجتمع كلفته. قلة الاكتراث تتحول مع التكرار إلى عادة.'},
+{t:'تغلقه وتخبر موظف الصيانة بالعطل قبل أن تغادر.',fx:{e:2,r:3,s:2,t:3},out:'إغلاق الصنبور يحلّ لحظته، والإبلاغ يحلّ المشكلة لمن يأتي بعدك. هنا اجتمع حرصك على المورد واحترام نظام الصيانة.'}]},
+{c:5,title:'مبادرة الحي',text:'يعلن الحي عن مبادرة لتنظيف الساحة العامة صباح السبت، وعندك خطة شخصية في الوقت نفسه.',o:[
+{t:'تعتذر؛ خطتك لا تتحمل التأجيل.',fx:{s:1,r:1,t:2},out:'الاعتذار الصادق ليس تقصيرًا. يمكنك دعم المبادرة بطريقة أخرى، كنشر موعدها بين جيرانك أو المساهمة في وقت لاحق.'},
+{t:'تشارك ساعة واحدة وتكمل خطتك بعدها.',fx:{s:3,r:2,e:2,t:3},out:'الموازنة بين وقتك واحتياج الحي قرار ناضج. مساهمة محددة وواضحة أفضل من التزام كبير لا تستطيع الوفاء به.'},
+{t:'تحضر لتلتقط صورًا للمبادرة فقط.',fx:{s:1,t:0},out:'التوثيق يفيد أحيانًا، لكن الصورة وحدها لا تنظّف الساحة. الأثر يبدأ حين تشارك بعمل فعلي ولو صغير.'}]}
 ];
-
-'use strict';
-/* الألعاب. تعتمد على دوال app.js: S, add, rec, h, $, rnd, shuf, pick, norm, setCleanup, PRAISE */
-let gTimer = null, ac = null;
-const AC = window.AudioContext || window.webkitAudioContext;
-function sfx(k) {
-  if (S.mute || !AC) return;
-  try {
-    ac = ac || new AC();
-    const t = ac.currentTime, seq = { ok: [[660, 0], [880, .09]], no: [[220, 0], [170, .1]], win: [[523, 0], [659, .1], [784, .2], [1047, .3]] }[k] || [];
-    seq.forEach(([f, d]) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = 'triangle'; o.frequency.value = f;
-      g.gain.setValueAtTime(.12, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .18);
-      o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .2);
-    });
-  } catch (e) { /* الصوت غير متاح */ }
+const MAX={};for(const k in DIM)MAX[k]=SC.reduce((a,s)=>a+Math.max(...s.o.map(o=>o.fx[k]||0)),0);
+const KEY='qarar_preview_v1',$=(q)=>document.querySelector(q),app=$('#app');
+let ST=load()||fresh();
+function fresh(){return{log:[],sc:{s:0,d:0,r:0,e:0,t:0},fl:{},name:''}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function reset(){ST=fresh();save();intro()}
+function bar(){$('#bar').style.width=(ST.log.length/SC.length*100)+'%'}
+function words(t){return t.split(' ').map((w,i)=>`<span style="animation-delay:${i*.07}s">${w} </span>`).join('')}
+function layer(k){
+ if(k=='city'){let b='<circle class="moon" cx="800" cy="70" r="34" fill="#E8E5F2" opacity=".85"/>';for(let i=0;i<16;i++){const h=70+(i*37)%110,x=i*62;b+=`<rect x="${x}" y="${300-h}" width="54" height="${h}" fill="#120f26"/>`;for(let j=0;j<5;j++)if((i+j)%3)b+=`<rect class="w" style="animation-delay:${(i+j)%5}s" x="${x+8+j%2*22}" y="${300-h+10+j*14}" width="6" height="6" fill="#43D9CE"/>`}return`<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice">${b}</svg>`}
+ if(k=='digital'){let b='';for(let i=0;i<14;i++)b+=`<line x1="${i*75}" y1="0" x2="${i*75}" y2="400" stroke="#9475F5" stroke-opacity=".14"/><rect class="st" style="animation-delay:${-i*.9}s" x="${i*75-1}" y="0" width="2" height="90" fill="#43D9CE" opacity=".7"/>`;for(let j=0;j<6;j++)b+=`<line x1="0" y1="${j*70}" x2="1000" y2="${j*70}" stroke="#9475F5" stroke-opacity=".1"/>`;return`<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice">${b}</svg>`}
+ if(k=='res'){let b='';for(let i=0;i<5;i++)b+=`<circle class="rp" style="animation-delay:${-i*1.2}s" cx="${220+i*140}" cy="${190+(i%2)*60}" r="120" fill="none" stroke="#43D9CE" stroke-width="2"/>`;return`<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice">${b}</svg>`}
+ let r='';for(let i=0;i<18;i++)r+=`<line x1="500" y1="330" x2="${500+700*Math.cos(i*Math.PI/9)}" y2="${330+700*Math.sin(i*Math.PI/9)}" stroke="#E8E5F2" stroke-opacity=".1" stroke-width="10"/>`;return`<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice"><g class="rays">${r}</g><circle cx="500" cy="330" r="130" fill="#43D9CE" opacity=".3"/><circle cx="500" cy="330" r="80" fill="#E8E5F2" opacity=".5"/></svg>`}
+function bgFor(k,cls=''){return`<div class="bg ${k} ${cls}">${k=='intro'?layer('city'):layer(k)}</div>`}
+function intro(){
+ $('#bar').style.width='0';
+ const resume=ST.log.length>0&&ST.log.length<SC.length;
+ app.innerHTML=bgFor('intro')+`<section class="scr"><h1 class="big">قَرار</h1><p class="en">QARAR</p><p class="slogan">قرار واحد قد يصنع فرقًا.</p><p class="lead">في كل يوم نتخذ عشرات القرارات، بعضها يبدو بسيطًا، لكنه قد يترك أثرًا يتجاوزنا. اليوم، أنت صاحب القرار.</p><div class="row"><button class="btn pri" id="go">${resume?'تابع من حيث توقفت':'ابدأ التجربة'}</button><button class="btn sec" id="ab">تعرّف على الفكرة</button></div>${resume?'<button class="btn sec" id="rs">ابدأ من جديد</button>':''}<p class="note">معاينة: ${SC.length} مواقف من أصل 15 أو أكثر في النسخة الكاملة.</p></section>`;
+ $('#go').onclick=()=>resume?next():setup();$('#ab').onclick=about;if(resume)$('#rs').onclick=reset;
 }
-const hud = (...a) => '<div class="hud">' + a.map(x => '<span>' + x + '</span>').join('') + '</div>';
-const hearts = (n, max) => '❤️'.repeat(n) + '🖤'.repeat(max - n);
-function fl(box, t) { const e = h('<span class="fl">' + t + '</span>'); e.style.insetInlineStart = rnd(30, 60) + '%'; box.append(e); setTimeout(() => e.remove(), 900); }
-function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
-function confetti(box) {
-  const w = h('<div class="cf" aria-hidden="true"></div>');
-  for (let i = 0; i < 28; i++) {
-    const s = document.createElement('i');
-    s.style.cssText = 'left:' + rnd(2, 98) + '%;background:' + pick(['#f0a202', '#3b4cca', '#0e8f7e', '#e11d74', '#7c3aed']) + ';animation-delay:' + rnd(0, 60) / 100 + 's;animation-duration:' + (1.2 + rnd(0, 12) / 10) + 's';
-    w.append(s);
-  }
-  box.append(w); setTimeout(() => w.remove(), 3000);
+function setup(){
+ app.innerHTML=bgFor('intro')+`<section class="scr"><h2>قبل أن تبدأ</h2><label for="nm" class="lead" style="margin:0">اسمك (اختياري)</label><input id="nm" maxlength="24" autocomplete="off" placeholder="اتركه فارغًا إن شئت"><ul class="rules"><li>أمامك يوم افتراضي.</li><li>ستواجه مواقف متنوعة.</li><li>كل قرار يؤثر في مسار الأحداث.</li><li>لا توجد إجابات شكلية؛ المهم فهم أثر القرار.</li><li>في النهاية ستحصل على تقرير عن تجربتك.</li></ul><button class="btn pri" id="st">ابدأ يومك</button><button class="btn sec" id="nn">الدخول دون اسم</button><p class="note">لا نطلب بريدًا ولا رقمًا ولا أي بيانات شخصية.</p></section>`;
+ const go=n=>{ST=fresh();ST.name=n;save();next()};
+ $('#st').onclick=()=>go($('#nm').value.trim());$('#nn').onclick=()=>go('');
 }
-
-function mathQ(st) {
-  const o = pick(st === 'p' ? ['+', '−'] : st === 'm' ? ['+', '−', '×'] : ['+', '−', '×', '²']);
-  const big = st === 'p' ? 30 : st === 'm' ? 99 : 500;
-  let a, b, v;
-  if (o === '²') { a = rnd(6, 25); return { t: a + '²', v: a * a }; }
-  if (o === '×') { a = rnd(st === 'm' ? 3 : 11, st === 'm' ? 12 : 25); b = rnd(3, st === 'm' ? 15 : 19); }
-  else { a = rnd(5, big); b = rnd(2, big); if (o === '−' && b > a) [a, b] = [b, a]; }
-  v = o === '+' ? a + b : o === '−' ? a - b : a * b;
-  return { t: a + ' ' + o + ' ' + b, v };
+function next(){
+ const i=ST.log.length;bar();
+ if(i>=SC.length)return result();
+ const prev=i?SC[i-1].c:0;
+ if(SC[i].c!==prev){const c=CH[SC[i].c];
+  app.innerHTML=bgFor(c.k)+`<section class="scr ch"><p class="en">الفصل ${SC[i].c}</p><h2 class="big">${c.n}</h2></section>`;
+  const t=setTimeout(()=>scene(i),1900);app.onclick=()=>{clearTimeout(t);app.onclick=null;scene(i)};
+ }else scene(i);
 }
-
-function fin(box, id, score, pts, extra, o = {}) {
-  S.games[id] = Math.max(S.games[id] || 0, score);
-  dayS().games++; add(pts, 'لعبة: ' + GAMES[id].n); qchk();
-  const win = o.win !== false; sfx(win ? 'win' : 'no');
-  box.innerHTML = '<div class="center">' + mascot(80) + '<p class="bub">' + (win ? pick(PRAISE) : pick(RETRY)) + '</p><h2>' + (o.title || (win ? '🎉 أحسنت!' : '💪 محاولة جيدة!')) + '</h2>' +
-    (o.stars != null ? '<p class="big">' + '⭐'.repeat(o.stars) + '<span style="opacity:.25">' + '⭐'.repeat(3 - o.stars) + '</span></p>' : '') +
-    '<p>' + extra + '</p><p class="big">+' + pts + ' نقطة</p><p class="sub">أفضل نتيجة لك: ' + S.games[id] + '</p>' +
-    '<button class="btn" id="again">العب مجددًا</button> <a class="btn ghost" href="#/games">كل الألعاب</a></div>';
-  $('#again').onclick = () => GAMES[id].run(box);
-  if (win) confetti(box);
+function scene(i){
+ app.onclick=null;const S=SC[i],c=CH[S.c];let tx=S.text;
+ if(S.v)for(const f in S.v)if(ST.fl[f])tx=S.v[f]+tx;
+ const order=S.o.map((o,k)=>k).sort((a,b)=>((a*7+i*3)%5)-((b*7+i*3)%5));
+ app.innerHTML=bgFor(c.k)+`<section class="scr"><div class="tag"><span>الفصل ${S.c} · ${c.n}</span><b>${i+1} / ${SC.length}</b></div><h2>${S.title}</h2><p class="story">${words(tx)}</p><div class="paths" role="group" aria-label="خيارات القرار">${order.map((k,n)=>`<button class="path" data-k="${k}" style="animation-delay:${1.2+n*.25}s">${S.o[k].t}</button>`).join('')}</div></section>`;
+ app.querySelectorAll('.path').forEach(b=>b.onclick=()=>pick(i,+b.dataset.k));
 }
-
-const GAMES = {
-  guess: {
-    n: 'خزنة الكنز', ic: '🔐', d: 'اكتشف الرمز السري قبل أن تنفد محاولاتك. الحرارة تدلّك على القرب!',
-    run(box) {
-      const mx = S.stage === 'p' ? 50 : S.stage === 'm' ? 100 : 500, sec = rnd(1, mx), max = Math.ceil(Math.log2(mx)) + 2;
-      let left = max; const hist = [];
-      box.innerHTML = hud('🔐 الرمز بين <b class="m">1</b> و <b class="m">' + mx + '</b>', '🔑 <b id="gl">' + left + '</b> / ' + max) +
-        '<div class="therm"><span id="th"></span></div><p class="big" id="te" style="text-align:center">🔎</p>' +
-        '<div class="row" style="justify-content:center"><input class="inp" id="gi" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="تخمينك"><button class="btn" id="gb2">جرّب الرمز</button></div>' +
-        '<p class="fb" id="gf" style="text-align:center"></p><p id="gh" class="sub" style="text-align:center"></p>';
-      const f = $('#gf'), inp = $('#gi');
-      const go = () => {
-        const v = norm(inp.value);
-        if (!v) { f.className = 'fb warn'; f.textContent = 'اكتب تخمينك أولًا ✍️'; return; }
-        const n = +v;
-        if (!Number.isInteger(n) || n < 1 || n > mx) { f.className = 'fb warn'; f.textContent = 'أدخل عددًا صحيحًا بين 1 و ' + mx; return; }
-        left--; hist.push(n); inp.value = '';
-        $('#gl').textContent = left; $('#gh').textContent = 'جرّبت: ' + hist.join(' ، ');
-        if (n === sec) {
-          const p = 20 + left * 4;
-          return fin(box, 'guess', p, p, 'فتحت الخزنة بالرمز <b class="m">' + sec + '</b> وتبقّت لك ' + left + ' محاولات!', { title: '🔓 فُتحت الخزنة!', stars: left >= max / 2 ? 3 : left >= 2 ? 2 : 1 });
-        }
-        if (left <= 0) return fin(box, 'guess', 0, 5, 'كان الرمز <b class="m">' + sec + '</b>. نصيحة: خمّن دائمًا في منتصف المجال الممكن!', { win: false, title: '🔒 بقيت الخزنة مغلقة' });
-        const d = Math.abs(n - sec) / mx, face = d < .03 ? '🌋 ملتهب' : d < .1 ? '🔥 حار' : d < .25 ? '🌤️ دافئ' : '❄️ بارد';
-        $('#th').style.width = Math.round((1 - d) * 100) + '%';
-        $('#te').textContent = face + (n < sec ? ' · الرمز أكبر ⬆️' : ' · الرمز أصغر ⬇️');
-        f.textContent = ''; sfx('no'); shake($('#te'));
-      };
-      $('#gb2').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-    }
-  },
-
-  tf: {
-    n: 'سباق الصواب', ic: '⚖️', d: 'ست ثوانٍ لكل معادلة! ثلاثة قلوب فقط، والتتابع الصحيح يضاعف نقاطك.',
-    run(box) {
-      let lives = 3, streak = 0, best = 0, score = 0, n = 0; const TOT = 15, T = 6000;
-      setCleanup(() => clearTimeout(gTimer));
-      const next = () => {
-        if (lives <= 0 || n >= TOT) return fin(box, 'tf', score, score, 'بلغت السؤال ' + n + ' وأطول تتابع لك <b>' + best + '</b> 🔥', { win: lives > 0, title: lives > 0 ? '🏁 أنهيت السباق!' : '💔 انتهت القلوب', stars: lives > 0 ? (score >= 60 ? 3 : score >= 35 ? 2 : 1) : null });
-        const q = mathQ(S.stage), real = Math.random() < .5, shown = real ? q.v : q.v + pick([-10, -2, -1, 1, 2, 10]); n++;
-        box.innerHTML = hud(hearts(lives, 3), '🔥 تتابع ' + streak, '⭐ ' + score) + '<div class="tbar"><span id="tb"></span></div>' +
-          '<p class="big m eq">' + q.t + ' = ' + shown + '</p><div class="opts"><button class="opt yes" data-v="1">✔️ صح</button><button class="opt no" data-v="0">✖️ خطأ</button></div><p class="fb" id="tf" style="text-align:center"></p>';
-        const bar = $('#tb'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = 'width ' + T + 'ms linear'; bar.style.width = '0';
-        let done = false;
-        const res = (ok, late) => {
-          if (done) return; done = true; clearTimeout(gTimer);
-          box.querySelectorAll('.opt').forEach(x => x.disabled = true); rec(ok);
-          const f = $('#tf');
-          if (ok) { streak++; best = Math.max(best, streak); const g = 3 + Math.min(streak, 5); score += g; sfx('ok'); f.className = 'fb ok'; f.textContent = pick(PRAISE); fl(box, '+' + g); }
-          else { streak = 0; lives--; sfx('no'); f.className = 'fb no'; f.textContent = (late ? '⌛ انتهى الوقت! ' : '') + 'الناتج الصحيح: ' + q.v; shake(box); }
-          gTimer = setTimeout(next, 900);
-        };
-        box.querySelectorAll('.opt').forEach(b => b.onclick = () => { const ok = (b.dataset.v === '1') === real; b.classList.add(ok ? 'good' : 'bad'); res(ok); });
-        gTimer = setTimeout(() => res(false, true), T);
-      };
-      next();
-    }
-  },
-
-  order: {
-    n: 'برج الأعداد', ic: '🏗️', d: 'ابنِ درجًا من الأعداد، من الأصغر إلى الأكبر، عبر ثلاث جولات. احذر من فقدان قلوبك!',
-    run(box) {
-      let lives = 3, round = 0, total = 0; const sizes = [4, 5, 6];
-      setCleanup(() => clearTimeout(gTimer));
-      const play = () => {
-        if (round >= 3 || lives <= 0) return fin(box, 'order', total, total, lives > 0 ? 'أكملت البرج بثلاث جولات!' : 'سقط البرج في الجولة ' + (round + 1) + '، حاول مجددًا.', { win: lives > 0, title: lives > 0 ? '🏆 اكتمل البرج!' : '🧱 سقط البرج', stars: lives > 0 ? lives : null });
-        const st = S.stage, size = sizes[round], nums = [];
-        while (nums.length < size) {
-          const x = st === 's' ? +(rnd(-300, 990) / 10).toFixed(1) : rnd(1, st === 'p' ? 99 : 999);
-          if (!nums.includes(x)) nums.push(x);
-        }
-        const sorted = [...nums].sort((a, b) => a - b); let idx = 0, err = 0;
-        box.innerHTML = hud('🏗️ الجولة ' + (round + 1) + ' / 3', hearts(lives, 3), '⭐ ' + total) +
-          '<p class="sub" style="text-align:center">اضغط الأعداد من الأصغر إلى الأكبر لتبني الدرج</p><div class="tower" id="tw"></div><div class="opts row" id="op" style="justify-content:center"></div><p class="fb" id="of" style="text-align:center"></p>';
-        shuf(nums).forEach(x => {
-          const b = h('<button class="chip m">' + x + '</button>');
-          b.onclick = () => {
-            const f = $('#of');
-            if (x === sorted[idx]) {
-              b.disabled = true; sfx('ok'); $('#tw').append(h('<span class="blk m" style="height:' + (38 + idx * 18) + 'px">' + x + '</span>')); idx++; f.textContent = '';
-              if (idx === size) { const p = 10 + (err ? 0 : 5); total += p; round++; fl(box, '+' + p); f.className = 'fb ok'; f.textContent = err ? 'اكتمل الدرج!' : 'درج مثالي بلا أخطاء! 🌟'; gTimer = setTimeout(play, 1000); }
-            } else {
-              err++; lives--; sfx('no'); shake(b); f.className = 'fb warn'; f.textContent = 'يوجد عدد أصغر لم تضعه بعد! (−❤️)';
-              if (lives <= 0) { box.querySelectorAll('.chip').forEach(c => c.disabled = true); gTimer = setTimeout(play, 1000); }
-              else $('.hud', box).firstChild.nextSibling.innerHTML = hearts(lives, 3);
-            }
-          };
-          $('#op').append(b);
-        });
-      };
-      play();
-    }
-  },
-
-  timed: {
-    n: 'إطلاق الصاروخ', ic: '🚀', d: 'ستون ثانية! كل إجابة صحيحة تدفع الصاروخ، وكل 5 متتالية تمنحك +3 ثوانٍ ومضاعفة.',
-    run(box) {
-      setCleanup(() => clearInterval(gTimer));
-      box.innerHTML = '<div class="center"><p class="big">🚀</p><p>أجب عن أكبر عدد من العمليات قبل انتهاء الوقت. الخطأ لا يخصم شيئًا، لكنه يقطع التتابع.</p><button class="btn big" id="ts0">إقلاع!</button></div>';
-      $('#ts0').onclick = () => {
-        let sc = 0, pts = 0, left = 60, streak = 0, q = mathQ(S.stage);
-        box.innerHTML = hud('⏱ <b id="tl">60</b>', '🔥 <b id="tk">0</b>', '⭐ <b id="tsc">0</b>') + '<div class="tbar"><span id="tb" style="width:100%"></span></div>' +
-          '<div class="track"><span class="rk" id="rk">🚀</span></div><p class="big m eq" id="tq"></p>' +
-          '<div class="row" style="justify-content:center"><input class="inp" id="ti" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="الإجابة"><button class="btn" id="tb2">أطلق</button></div><p class="fb" id="tf" style="text-align:center"></p>';
-        const f = $('#tf'), inp = $('#ti'), show = () => { $('#tq').textContent = q.t + ' = ?'; };
-        show(); inp.focus();
-        const go = () => {
-          const v = norm(inp.value);
-          if (!v) { f.className = 'fb warn'; f.textContent = 'اكتب رقمًا ✍️'; return; }
-          if (!isFinite(+v)) { f.className = 'fb warn'; f.textContent = 'أدخل رقمًا فقط'; return; }
-          const ok = +v === q.v; rec(ok);
-          if (ok) {
-            sc++; streak++; const g = 1 + Math.floor(streak / 5); pts += g; sfx('ok'); fl(box, '+' + g);
-            f.className = 'fb ok'; f.textContent = streak % 5 === 0 ? '⚡ تتابع ' + streak + '! +3 ثوانٍ' : '✔️';
-            if (streak % 5 === 0) left = Math.min(90, left + 3);
-            $('#rk').style.insetInlineStart = Math.min(90, sc * 3.5) + '%';
-          } else { streak = 0; sfx('no'); f.className = 'fb no'; f.textContent = 'الصحيح: ' + q.v; shake(inp); }
-          $('#tsc').textContent = pts; $('#tk').textContent = streak;
-          q = mathQ(S.stage); show(); inp.value = ''; inp.focus();
-        };
-        $('#tb2').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-        gTimer = setInterval(() => {
-          left--; $('#tl').textContent = left; $('#tb').style.width = Math.min(100, left / 60 * 100) + '%';
-          if (left <= 0) { clearInterval(gTimer); fin(box, 'timed', pts, pts * 3, 'حللت <b>' + sc + '</b> عملية صحيحة وجمعت ' + pts + ' نقطة تحدٍّ.', { stars: pts >= 30 ? 3 : pts >= 15 ? 2 : 1, title: '🚀 هبط الصاروخ!' }); }
-        }, 1000);
-      };
-    }
-  },
-
-  memory: {
-    n: 'الذاكرة الرياضية', ic: '🧠', d: 'اقلب البطاقات وطابق كل عملية مع ناتجها. المطابقات المتتالية تمنحك مكافأة!',
-    run(box) {
-      setCleanup(() => clearTimeout(gTimer));
-      const pairs = [], sv = new Set(), stt = new Set();
-      for (let k = 0; k < 300 && pairs.length < 6; k++) {
-        const q = mathQ(S.stage);
-        if (!sv.has(q.v) && !stt.has(q.t)) { sv.add(q.v); stt.add(q.t); pairs.push(q); }
-      }
-      const cards = shuf(pairs.flatMap((q, id) => [{ id, x: q.t }, { id, x: String(q.v) }]));
-      let open = [], moves = 0, matched = 0, lock = false, combo = 0, bestC = 0;
-      box.innerHTML = hud('🔁 <b id="mm">0</b>', '🔥 <b id="mc">0</b>', '✅ <b id="mp">0</b> / 6') + '<div class="mem" id="mg"></div>';
-      cards.forEach(c => {
-        const b = h('<button class="mc" aria-label="بطاقة">?</button>');
-        b.onclick = () => {
-          if (lock || b.classList.contains('up') || b.classList.contains('ok')) return;
-          b.classList.add('up'); b.textContent = c.x; open.push([b, c]);
-          if (open.length < 2) return;
-          moves++; $('#mm').textContent = moves; lock = true;
-          const [[b1, c1], [b2, c2]] = open; open = [];
-          if (c1.id === c2.id) {
-            b1.className = b2.className = 'mc ok'; matched++; combo++; bestC = Math.max(bestC, combo); lock = false;
-            $('#mp').textContent = matched; $('#mc').textContent = combo; sfx('ok'); fl(box, combo > 1 ? '🔥 ×' + combo : '✔️');
-            if (matched === 6) { const p = Math.max(10, 40 - 3 * (moves - 6)) + (bestC - 1) * 3; fin(box, 'memory', p, p, 'أنهيتها في ' + moves + ' حركة وأفضل تتابع لك ×' + bestC + '.', { stars: moves <= 8 ? 3 : moves <= 12 ? 2 : 1 }); }
-          } else {
-            combo = 0; $('#mc').textContent = 0; sfx('no'); shake(b1); shake(b2);
-            gTimer = setTimeout(() => { [b1, b2].forEach(x => { x.className = 'mc'; x.textContent = '?'; }); lock = false; }, 800);
-          }
-        };
-        $('#mg').append(b);
-      });
-    }
-  }
-};
-
-/* لعبة جديدة: اللغز الناقص */
-function seqQ(st) {
-  const t = rnd(0, st === 'p' ? 1 : st === 'm' ? 3 : 5), n = 6; let a = [];
-  if (t === 0) { const s = rnd(1, 20), d = rnd(2, 9); for (let i = 0; i < n; i++) a.push(s + d * i); }
-  else if (t === 1) { const s = rnd(60, 100), d = rnd(3, 9); for (let i = 0; i < n; i++) a.push(s - d * i); }
-  else if (t === 2) { const s = rnd(1, 5), r = rnd(2, 3); for (let i = 0; i < n; i++) a.push(s * r ** i); }
-  else if (t === 3) { const k = rnd(1, 6); for (let i = 0; i < n; i++) a.push((k + i) ** 2); }
-  else if (t === 4) { a = [rnd(1, 5), rnd(1, 5)]; for (let i = 2; i < n; i++) a.push(a[i - 1] + a[i - 2]); }
-  else { a = [rnd(1, 4)]; for (let i = 1; i < n; i++) a.push(a[i - 1] * 2 + 1); }
-  const hole = rnd(2, 5); return { a, hole, v: a[hole] };
+function pick(i,k){
+ if(ST.log.length>i)return;
+ const S=SC[i],o=S.o[k];ST.log.push(k);
+ for(const d in o.fx)ST.sc[d]+=o.fx[d];
+ if(o.fl)ST.fl[o.fl]=1;save();bar();
+ const chips=Object.keys(o.fx).filter(d=>o.fx[d]>0).map(d=>`<span class="chip">+${o.fx[d]} ${DIM[d]}</span>`).join('')||'<span class="chip">لا نقاط في هذا القرار</span>';
+ const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),900);
+ const sc=app.querySelector('.scr');
+ sc.querySelector('.paths').outerHTML=`<div class="out" aria-live="polite"><h3>أثر قرارك</h3><p>${o.out}</p><div class="chips">${chips}</div><button class="btn pri" id="nx">${i+1<SC.length?'تابع اليوم':'اكشف تقرير تجربتك'}</button></div>`;
+ $('#nx').onclick=next;$('#nx').focus();
 }
-GAMES.seq = {
-  n: 'اللغز الناقص', ic: '🧩', d: 'متتالية ينقصها عدد! اكتشف القاعدة وأكمل. ثمانية ألغاز وثلاثة قلوب.',
-  run(box) {
-    let lives = 3, n = 0, score = 0, streak = 0, solved = 0; const TOT = 8;
-    setCleanup(() => clearTimeout(gTimer));
-    const next = () => {
-      if (lives <= 0 || n >= TOT) return fin(box, 'seq', score, score, 'حللت <b>' + solved + '</b> من ' + TOT + ' ألغاز.', { win: lives > 0, title: lives > 0 ? '🧩 أتممت الألغاز!' : '💔 انتهت القلوب', stars: lives > 0 ? (lives === 3 ? 3 : lives === 2 ? 2 : 1) : null });
-      const q = seqQ(S.stage); n++;
-      box.innerHTML = hud(hearts(lives, 3), '🧩 ' + n + ' / ' + TOT, '⭐ ' + score) +
-        '<div class="seqrow">' + q.a.map((x, i) => i === q.hole ? '<span class="cell hole">؟</span>' : '<span class="cell m">' + x + '</span>').join('') + '</div>' +
-        '<div class="row" style="justify-content:center"><input class="inp" id="si" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="العدد الناقص"><button class="btn" id="sb">تحقق</button></div><p class="fb" id="sf" style="text-align:center"></p>';
-      const f = $('#sf'), inp = $('#si'); let done = false;
-      const go = () => {
-        if (done) return; const v = norm(inp.value);
-        if (!v) { f.className = 'fb warn'; f.textContent = 'اكتب العدد الناقص ✍️'; return; }
-        if (!isFinite(+v)) { f.className = 'fb warn'; f.textContent = 'أدخل رقمًا فقط'; return; }
-        done = true; const ok = +v === q.v; rec(ok); inp.disabled = true; $('#sb').disabled = true;
-        if (ok) { solved++; streak++; const g = 5 + Math.min(streak, 5); score += g; sfx('ok'); fl(box, '+' + g); f.className = 'fb ok'; f.textContent = pick(PRAISE); }
-        else { streak = 0; lives--; sfx('no'); shake(box); f.className = 'fb no'; f.textContent = 'العدد الناقص هو ' + q.v; }
-        gTimer = setTimeout(next, ok ? 900 : 1500);
-      };
-      $('#sb').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-    };
-    next();
-  }
-};
-
-'use strict';
-/* ===== أدوات عامة ===== */
-const $ = (s, e = document) => e.querySelector(s);
-const h = html => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; };
-const M = s => String(s).replace(/`([^`]+)`/g, '<span class="m">$1</span>');
-const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
-const pick = a => a[rnd(0, a.length - 1)];
-const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const norm = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g, '.').replace(/\s+/g, '').replace('−', '-');
-const same = (v, a) => (isFinite(+v) && isFinite(+a) && v !== '') ? Math.abs(+v - +a) < 1e-9 : String(v).toLowerCase() === String(a).toLowerCase();
-
-/* ===== الحالة والتخزين المحلي ===== */
-const UK = 'smartmath.users', CK = 'smartmath.cur', OLD = 'smartmath.v1';
-let KEY = null; /* مفتاح تقدم الحساب الحالي */
-const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
-const fresh = () => ({ points: 0, right: 0, wrong: 0, solved: {}, badges: [], log: [], stage: null, quizzes: 0, bestQuiz: 0, games: {}, name: '', streak: 0, last: 0, day: { d: 0, right: 0, games: 0, quiz: 0, claimed: [] }, qdone: 0, mute: false });
-let S = fresh();
-const save = () => { if (!KEY) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* التخزين غير متاح */ } };
-
-const ST = { p: 'الابتدائية', m: 'المتوسطة', s: 'الثانوية' };
-const ICON = { p: '🌱', m: '🚀', s: '🧠' };
-const DESC = { p: 'عمليات أساسية، أشكال، ألغاز بسيطة.', m: 'نسب، معادلات، هندسة وتفكير منطقي.', s: 'جبر، دوال، إحصاء واستنتاج متقدم.' };
-const PRAISE = ['أحسنت! إجابة صحيحة 🎉', 'رائع! استمر هكذا ✨', 'ممتاز، تفكيرك سليم 👏', 'عمل مذهل! 🌟', 'إجابة دقيقة، بطل الرياضيات! 🏅'];
-const RETRY = ['اقتربت! راجع الحل وحاول مجددًا 💪', 'لا بأس، الخطأ بداية الفهم 🌱', 'محاولة جيدة، التعلّم يحدث هنا 📘'];
-const LV = ['مبتدئ', 'مستكشف', 'محلل', 'مبدع', 'عبقري', 'أستاذ الرياضيات'];
-const lvl = () => Math.min(Math.floor(S.points / 150), LV.length - 1);
-const cnt = p => Object.keys(S.solved).filter(k => k.startsWith(p)).length;
-const acc = () => S.right + S.wrong ? Math.round(100 * S.right / (S.right + S.wrong)) + '%' : '—';
-
-const BADGES = [
-  { id: 'first', i: '🎯', n: 'الخطوة الأولى', d: 'أجب إجابة صحيحة واحدة', f: () => S.right >= 1 },
-  { id: 'p100', i: '💯', n: 'مئة نقطة', d: 'اجمع 100 نقطة', f: () => S.points >= 100 },
-  { id: 'p500', i: '🏆', n: 'خمسمئة نقطة', d: 'اجمع 500 نقطة', f: () => S.points >= 500 },
-  { id: 'c5', i: '🧩', n: 'حلّال التحديات', d: 'أكمل 5 تحديات', f: () => cnt('c_') >= 5 },
-  { id: 'life', i: '🌍', n: 'رياضي الحياة', d: 'أنهِ كل مواقف «الرياضيات في حياتنا»', f: () => cnt('l_') >= LIFE.length },
-  { id: 'quiz', i: '📝', n: 'متفوق الاختبارات', d: 'احصل على 80% أو أكثر في اختبار', f: () => S.bestQuiz >= 80 },
-  { id: 'games', i: '🎮', n: 'لاعب ماهر', d: 'العب كل الألعاب', f: () => Object.keys(S.games).length >= Object.keys(GAMES).length },
-  { id: 'lv3', i: '🎖️', n: 'محلل ماهر', d: 'ابلغ مستوى «محلل»', f: () => lvl() >= 2 },
-  { id: 'perfect', i: '💎', n: 'العلامة الكاملة', d: 'احصل على 100% في اختبار', f: () => S.bestQuiz >= 100 },
-  { id: 'streak3', i: '🔥', n: 'مواظب', d: 'ادخل الموقع 3 أيام متتالية', f: () => S.streak >= 3 },
-  { id: 'quests', i: '📅', n: 'منجز المهام', d: 'أنجز 3 مهام يومية', f: () => S.qdone >= 3 },
-  { id: 'master', i: '👑', n: 'سيد المرحلة', d: 'أكمل كل تحديات مرحلة كاملة', f: () => Object.keys(ST).some(k => CH[k].every((_, i) => S.solved['c_' + k + i])) }
-];
-
-function toast(m) { const t = h('<div class="t">' + m + '</div>'); $('#toast').append(t); setTimeout(() => t.remove(), 3200); }
-function upd() { $('#pts').innerHTML = '⭐ ' + S.points + ' <small>' + LV[lvl()] + '</small><i class="xp"><b style="width:' + (lvl() === LV.length - 1 ? 100 : S.points % 150 / 1.5) + '%"></b></i>'; }
-function add(n, why) {
-  const l0 = lvl(); S.points += n;
-  if (n) S.log.unshift({ t: Date.now(), n, w: why });
-  BADGES.forEach(b => { if (!S.badges.includes(b.id) && b.f()) { S.badges.push(b.id); S.log.unshift({ t: Date.now(), n: 0, w: 'شارة: ' + b.n }); toast('🏅 شارة جديدة: ' + b.n); } });
-  if (lvl() > l0) lvlUp();
-  S.log = S.log.slice(0, 40); save(); upd();
+function calc(){
+ const p={};let a=0,b=0;for(const k in DIM){p[k]=MAX[k]?Math.round(ST.sc[k]/MAX[k]*100):0;a+=ST.sc[k];b+=MAX[k]}
+ const tot=Math.round(a/b*100),ks=Object.keys(DIM).sort((x,y)=>p[y]-p[x]);
+ const R=tot>=70?{title:'صانع أثر هادئ',txt:'مالت قراراتك في هذا اليوم الافتراضي إلى المبادرة المدروسة، فكنت تسأل وتتحقق وتبلّغ قبل أن تتصرف.'}:tot>=40?{title:'قارئ المواقف',txt:'جمعت قراراتك بين خطوات مسؤولة وخطوات تحتاج إلى مراجعة، وهذا طبيعي في تجربة تكتشف فيها أثر كل خيار.'}:{title:'بداية رحلة الوعي',txt:'كشفت التجربة مواضع يمكن أن تتغير فيها زاوية النظر، وهذه الخطوة الأولى لفهم أثر القرارات الصغيرة.'};
+ return{p,tot,top:ks.slice(0,2),low:ks.slice(-2),R}
 }
-const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-const QU = [{ id: 'r5', t: 'أجب 5 إجابات صحيحة', n: 5, k: 'right' }, { id: 'g1', t: 'العب لعبة واحدة', n: 1, k: 'games' }, { id: 'z1', t: 'أنهِ اختبارًا واحدًا', n: 1, k: 'quiz' }];
-const dayS = () => { const t = today(); if (!S.day || S.day.d !== t) S.day = { d: t, right: 0, games: 0, quiz: 0, claimed: [] }; return S.day; };
-function qchk() {
-  const d = dayS();
-  QU.forEach(q => { if (d[q.k] >= q.n && !d.claimed.includes(q.id)) { d.claimed.push(q.id); S.qdone++; add(20, 'مهمة: ' + q.t); toast('✅ أنجزت مهمة: ' + q.t + ' (+20)'); } });
+function result(){
+ const r=calc(),cx=150,cy=150,K=Object.keys(DIM),pt=(i,v)=>{const a=-Math.PI/2-i*2*Math.PI/5;return[cx+Math.cos(a)*110*v,cy+Math.sin(a)*110*v]};
+ const ring=v=>`<polygon points="${K.map((k,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="#9475F5" stroke-opacity=".3"/>`;
+ const lab=K.map((k,i)=>{const[x,y]=pt(i,1.2);return`<text x="${x}" y="${y}" text-anchor="middle">${DIM[k]} ${r.p[k]}%</text>`}).join('');
+ const svg=`<svg class="radar" viewBox="-30 0 360 310" role="img" aria-label="مخطط الأبعاد الخمسة">${ring(.33)}${ring(.66)}${ring(1)}${K.map((k,i)=>`<line x1="150" y1="150" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="#9475F5" stroke-opacity=".25"/>`).join('')}<polygon class="v" points="${K.map((k,i)=>pt(i,Math.max(.04,r.p[k]/100)).join(',')).join(' ')}"/>${lab}</svg>`;
+ const log=ST.log.map((k,i)=>`<li><b>${SC[i].title}:</b> ${SC[i].o[k].t}</li>`).join('');
+ app.innerHTML=bgFor('duty','top')+`<section class="scr"><p class="en" style="margin:0">${ST.name?'تقرير '+ST.name:'تقرير تجربتك'}</p><h2 class="title">${r.R.title}</h2><p class="lead" style="margin:0 0 6px">${r.R.txt}</p>${svg}<div class="cols"><div><h4>أبرز نقاط القوة</h4><p>${DIM[r.top[0]]} و${DIM[r.top[1]]}.</p></div><div><h4>مجالات يمكن تحسينها</h4><p>${DIM[r.low[1]]} و${DIM[r.low[0]]}.</p></div><div style="grid-column:1/-1"><h4>ما الذي يربط قراراتك بالمجتمع؟</h4><p>القرار الصغير يتكرر عند كثيرين فيتحول إلى سلوك عام. حين تسأل قبل أن تساعد، وتتحقق قبل أن تنشر، وتبلّغ قبل أن تغادر، فأنت تصنع بيئة أكثر أمانًا لمن حولك. هذا التقرير يصف قراراتك في تجربة افتراضية فقط، ولا يحكم عليك كشخص.</p></div></div><h4 style="color:var(--p);margin:0 0 8px;font-weight:600">قراراتك في هذا اليوم</h4><ul class="log">${log}</ul><div class="row"><button class="btn pri" id="rp">أنشئ تقرير تجربتي</button><button class="btn sec" id="rt">أعد التجربة</button></div></section>`;
+ $('#rp').onclick=()=>report(r);$('#rt').onclick=reset;
 }
-const rec = ok => { ok ? S.right++ : S.wrong++; if (ok) dayS().right++; save(); qchk(); };
-const touchStreak = () => { const t = today(); if (S.last !== t) { S.streak = S.last === t - 1 ? S.streak + 1 : 1; S.last = t; } };
-const COL = ['#7c3aed', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#ef4444']; let ci = 0;
-const ico = ic => '<span class="ico" style="--c:' + COL[ci++ % COL.length] + '">' + ic + '</span>';
-/* «رقمو»: شخصية هندسية بلا ملامح وجه */
-const mascot = (w = 110) => { const c = COL[lvl()]; return `<svg class="mc-s" width="${w}" viewBox="0 0 120 150" role="img" aria-label="رقمو"><g stroke="${c}" stroke-width="9" stroke-linecap="round"><path d="M34 98L14 120M86 98L106 74M48 126v16M72 126v16"/></g><path d="M60 20V6" stroke="#475569" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="6" r="6" fill="#fbbf24"/><rect x="22" y="20" width="76" height="66" rx="24" fill="${c}"/><rect x="34" y="32" width="52" height="40" rx="14" fill="#fff" opacity=".92"/><text x="60" y="63" font-size="34" text-anchor="middle" fill="${c}" font-weight="700">π</text><rect x="36" y="90" width="48" height="38" rx="14" fill="${c}" opacity=".85"/><text x="60" y="117" font-size="22" text-anchor="middle" fill="#fff" font-weight="700">+ −</text></svg>`; };
-const SAY = ['أنا «رقمو»! هل تتحدّاني اليوم؟', 'كل سؤال تحلّه يقرّبك من المستوى التالي!', 'جاهز لجولة جديدة من الذكاء؟', 'الخطأ مجرد خطوة نحو الفهم.', 'أنجز مهام اليوم واجمع النقاط!'];
-const say = () => pick(SAY);
-function renderQuests(box) {
-  const d = dayS();
-  box.innerHTML = QU.map(q => { const v = Math.min(d[q.k], q.n), ok = d.claimed.includes(q.id); return '<div class="qrow"><span>' + (ok ? '✅' : '🎯') + ' ' + q.t + '</span><span class="sub">' + v + '/' + q.n + ' · +20 نقطة</span><div class="prog"><span style="width:' + 100 * v / q.n + '%"></span></div></div>'; }).join('');
+async function report(r){
+ try{await document.fonts.ready}catch(e){}
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='Alexandria,Tahoma,sans-serif';
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#090B16');g.addColorStop(1,'#211B3D');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle='#9475F533';x.beginPath();x.arc(900,150,260,0,7);x.fill();
+ x.direction='rtl';x.textAlign='center';
+ x.fillStyle='#43D9CE';x.font='600 40px '+F;x.fillText('قَرار | QARAR',540,120);
+ x.fillStyle='#E8E5F2';x.font='800 84px '+F;x.fillText(r.R.title,540,290);
+ x.font='300 34px '+F;x.fillStyle='#E8E5F2cc';x.fillText(ST.name?'تجربة '+ST.name:'تجربة افتراضية',540,360);
+ Object.keys(DIM).forEach((k,i)=>{const y=500+i*130;x.textAlign='right';x.fillStyle='#E8E5F2';x.font='600 34px '+F;x.fillText(DIM[k],980,y);x.textAlign='left';x.fillStyle='#43D9CE';x.fillText(r.p[k]+'%',100,y);
+  x.fillStyle='#343149';x.fillRect(100,y+22,880,16);const w=880*r.p[k]/100,gr=x.createLinearGradient(980-w,0,980,0);gr.addColorStop(0,'#43D9CE');gr.addColorStop(1,'#9475F5');x.fillStyle=gr;x.fillRect(980-w,y+22,w,16)});
+ x.textAlign='center';x.fillStyle='#E8E5F2';x.font='300 30px '+F;x.fillText('قرار واحد قد يصنع فرقًا.',540,1230);
+ x.fillStyle='#E8E5F299';x.font='300 24px '+F;x.fillText('هذا التقرير يصف قراراتك في تجربة افتراضية فقط.',540,1285);
+ const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div><h3 style="margin-top:0">تقرير تجربتك</h3><p>اضغط على الصورة مطولًا (أو انقر بزر الفأرة الأيمن) لحفظها.</p><img alt="تقرير التجربة" src="${c.toDataURL('image/png')}"><button class="btn sec" id="cl">إغلاق</button></div>`;
+ document.body.appendChild(s);$('#cl').onclick=()=>s.remove();$('#cl').focus();
 }
-function lvlUp() {
-  const o = h('<div class="lvlup"><div class="lvbox">' + mascot(120) + '<h2>🎊 مستوى جديد!</h2><p class="big">' + LV[lvl()] + '</p><small>اضغط للمتابعة</small></div></div>');
-  o.onclick = () => o.remove(); document.body.append(o); confetti(o); sfx('win'); setTimeout(() => o.remove(), 4000);
+function about(){
+ const s=document.createElement('div');s.className='sheet';
+ s.innerHTML=`<div><h2>عن قَرار</h2><h3>الفكرة</h3><p>محاكاة تفاعلية تعيش فيها يومًا افتراضيًا داخل المجتمع وتتخذ قرارات في مواقف يومية.</p><h3>المشكلة</h3><p>التوعية بالمواطنة المسؤولة تُقدَّم غالبًا قراءةً وحفظًا، بينما نحتاج إلى فهم أثر قراراتنا في مواقف واقعية.</p><h3>الحل</h3><p>تحويل التوعية إلى تجربة: تختار، ترى الأثر، ثم تقرأ تقريرًا عن قراراتك.</p><h3>الأهداف</h3><p>تعزيز المسؤولية الاجتماعية والوعي الرقمي واحترام الأنظمة والمحافظة على الموارد والتفكير النقدي.</p><h3>الفئات المستفيدة</h3><p>الطلاب والشباب وكل من يهتم بالمواطنة المسؤولة.</p><h3>الأثر المتوقع</h3><p>أن يتأمل المستخدم قراراته اليومية. لا ندّعي نتائج محققة قبل وجود بيانات حقيقية.</p><h3>آلية العمل</h3><p>مواقف قصيرة، ثم قرار، ثم تفسير، ثم تقرير بخمسة أبعاد يمكن حفظه كصورة.</p><br><button class="btn sec" id="cl">إغلاق</button></div>`;
+ document.body.appendChild(s);$('#cl').onclick=()=>s.remove();$('#cl').focus();
 }
-
-/* ===== عارض الأسئلة العام (إدخال / اختيار / ترتيب / إكمال) ===== */
-function ask(box, q, done) {
-  box.innerHTML = ''; let lock = false;
-  box.append(h('<p class="q">' + M(q.q) + '</p>'));
-  const fb = h('<p class="fb" aria-live="polite"></p>');
-  const say = m => { fb.className = 'fb warn'; fb.textContent = m; };
-  const end = (ok, ans) => {
-    if (lock) return; lock = true;
-    box.querySelectorAll('button,input').forEach(x => x.disabled = true);
-    fb.className = 'fb ' + (ok ? 'ok' : 'no');
-    fb.innerHTML = ok ? pick(PRAISE) : pick(RETRY) + '<br>الإجابة الصحيحة: <b>' + M(ans) + '</b>';
-    if (q.e) fb.innerHTML += '<br><small>' + M(q.e) + '</small>';
-    if (!ok) { const r = h('<button class="btn ghost">حاول مرة أخرى</button>'); r.onclick = () => ask(box, q, done); fb.after(r); }
-    done(ok);
-  };
-  if (q.t === 'choice') {
-    const w = h('<div class="opts"></div>');
-    shuf(q.o.map((t, i) => [t, i === q.a])).forEach(([t, c]) => {
-      const b = h('<button class="opt">' + M(t) + '</button>');
-      b.onclick = () => { b.classList.add(c ? 'good' : 'bad'); end(c, q.o[q.a]); };
-      w.append(b);
-    });
-    box.append(w);
-  } else if (q.t === 'order') {
-    const out = h('<div class="seq"></div>'), pool = h('<div class="opts row"></div>'), got = [];
-    shuf(q.o).forEach(t => {
-      const b = h('<button class="chip m">' + t + '</button>');
-      b.onclick = () => { b.disabled = true; got.push(t); out.append(h('<span class="chip on m">' + t + '</span>')); };
-      pool.append(b);
-    });
-    const go = h('<button class="btn">تحقق</button>'), rs = h('<button class="btn ghost">مسح</button>');
-    go.onclick = () => { if (got.length < q.o.length) return say('رتّب جميع العناصر أولًا'); end(got.join('|') === q.a.join('|'), q.a.join(' ، ')); };
-    rs.onclick = () => { if (lock) return; got.length = 0; out.innerHTML = ''; pool.querySelectorAll('button').forEach(b => b.disabled = false); };
-    const r = h('<div class="row"></div>'); r.append(go, rs); box.append(out, pool, r);
-  } else {
-    const i = h('<input class="inp" type="text" inputmode="text" autocomplete="off" dir="ltr" placeholder="اكتب إجابتك">'), go = h('<button class="btn">تحقق</button>');
-    const sub = () => {
-      const v = norm(i.value);
-      if (!v) return say('اكتب إجابتك أولًا ✍️');
-      if (typeof q.a === 'number' && !isFinite(+v)) return say('أدخل رقمًا فقط');
-      end(same(v, q.a), q.a);
-    };
-    go.onclick = sub; i.onkeydown = e => { if (e.key === 'Enter') sub(); };
-    const r = h('<div class="row"></div>'); r.append(i, go); box.append(r);
-  }
-  box.append(fb);
-}
-
-/* ===== المراحل ===== */
-function stageCards(next) {
-  const w = h('<div class="grid3"></div>');
-  Object.entries(ST).forEach(([k, n]) => {
-    const c = h('<button class="card stage ' + (S.stage === k ? 'sel' : '') + '">' + ico(ICON[k]) + '<h3>' + n + '</h3><p>' + DESC[k] + '</p></button>');
-    c.onclick = () => { S.stage = k; save(); next(k); };
-    w.append(c);
-  });
-  return w;
-}
-const stageTag = () => '<a class="chipl" href="#/stage">المرحلة: ' + ST[S.stage] + ' ✎</a>';
-function needStage(m, t) {
-  if (S.stage) return false;
-  m.innerHTML = '<h1 class="ph">' + t + '</h1><p class="sub">اختر مرحلتك أولًا لتظهر لك الأنشطة المناسبة.</p>';
-  m.append(stageCards(() => route()));
-  return true;
-}
-
-/* ===== الصفحات ===== */
-const NAV = [['home', 'الرئيسية', '🏠'], ['stage', 'المراحل', '🎓'], ['challenges', 'التحديات', '🧩'], ['games', 'الألعاب', '🎮'], ['quiz', 'الاختبارات', '📝'], ['life', 'الرياضيات في حياتنا', '🌍'], ['achievements', 'الإنجازات', '🏆'], ['about', 'عن المبادرة', 'ℹ️']];
-const NAVD = { stage: 'اختر مرحلتك وابدأ', challenges: 'أنماط وألغاز وحساب ذهني', games: 'ست ألعاب قابلة للّعب', quiz: 'اختبر نفسك واعرف نتيجتك', life: 'مواقف وسيناريوهات واقعية', achievements: 'نقاطك وشاراتك وسجلك', about: 'أهداف المبادرة وأثرها' };
-
-function home(m) {
-  m.innerHTML = `<section class="hero"><svg class="geo" viewBox="0 0 300 300" fill="none" stroke="#8d9aff" stroke-width="2" aria-hidden="true"><path d="M20 280H290M20 280V10"/><path d="M20 250Q90 -60 200 200T290 120" stroke="#f0a202" stroke-width="3"/><circle cx="90" cy="150" r="46"/><rect x="150" y="40" width="70" height="70" transform="rotate(15 185 75)"/><path d="M200 280l45-90 45 90z"/></svg>
-  <div class="mas">${mascot(120)}<p class="bub">${say()}</p></div>
-  <div class="hin"><p class="tag" id="gr" hidden></p><span class="tag">مبادرة مدرسية تفاعلية</span><h1>الرياضيات الذكية <small>Smart Math</small></h1><p class="slogan">«فكّر بذكاء، احسب بإبداع، واكتشف متعة الرياضيات»</p><p>تحديات وألعاب واختبارات ومواقف من الحياة، لكل مرحلة دراسية. ابدأ بسؤال واحد، وشاهد مستواك يرتفع.</p><a class="btn big" href="#/stage">ابدأ رحلتك الرياضية</a></div></section>
-  <section class="stats"><div class="stat"><b>${S.points}</b><span>نقطة</span></div><div class="stat"><b>${LV[lvl()]}</b><span>مستواك</span></div><div class="stat"><b>${cnt('c_') + cnt('d_') + cnt('l_')}</b><span>تحدٍّ مكتمل</span></div><div class="stat"><b>${acc()}</b><span>نسبة الإجابات الصحيحة</span></div><div class="stat"><b>${S.streak} 🔥</b><span>أيام متتالية</span></div></section>
-  <h2>🎯 مهام اليوم</h2><div class="card" id="qs"></div><h2>🔥 تحدي اليوم</h2><div class="card" id="daily"></div>`;
-  renderQuests($('#qs'));
-  if (S.name) { const g = $('#gr'); g.hidden = false; g.textContent = 'أهلًا يا ' + S.name + ' 👋'; }
-  const st = S.stage || 'm', d = Math.floor(Date.now() / 864e5), q = CH[st][d % CH[st].length], id = 'd_' + d, box = $('#daily');
-  if (S.solved[id]) { box.innerHTML = '<p class="done">✅ أنجزت تحدي اليوم! عُد غدًا لتحدٍّ جديد.</p>'; return; }
-  box.append(h('<span class="tg">' + q.k + ' · ' + ST[st] + '</span>'));
-  const qb = h('<div></div>'); box.append(qb);
-  ask(qb, q, ok => { rec(ok); if (ok && !S.solved[id]) { S.solved[id] = 1; add(15, 'تحدي اليوم'); } });
-}
-
-function stagePage(m) {
-  m.innerHTML = '<h1 class="ph">اختر مرحلتك</h1><p class="sub">تتغير الأسئلة والألعاب حسب المرحلة، ويمكنك تغييرها في أي وقت.</p>';
-  m.append(stageCards(() => route()));
-  if (!S.stage) return;
-  m.append(h('<h2>' + ICON[S.stage] + ' أنشطة المرحلة ' + ST[S.stage] + '</h2>'));
-  const g = h('<div class="grid"></div>');
-  [['challenges', 'التحديات', '🧩'], ['games', 'الألعاب', '🎮'], ['quiz', 'الاختبارات', '📝'], ['life', 'الرياضيات في حياتنا', '🌍']].forEach(([k, n, ic]) => g.append(h('<a class="card link" href="#/' + k + '">' + ico(ic) + '<h3>' + n + '</h3><p>' + NAVD[k] + '</p></a>')));
-  m.append(g);
-}
-
-function challenges(m) {
-  if (needStage(m, 'التحديات الرياضية')) return;
-  const st = S.stage, list = CH[st], total = list.length;
-  m.innerHTML = '<h1 class="ph">التحديات الرياضية</h1>' + stageTag() + '<p class="sub">كل تحدٍّ صحيح = 10 نقاط، وإكمال الجميع يمنحك مكافأة 30 نقطة.</p><div class="prog"><span id="cp"></span></div><p id="ct" class="sub"></p><div id="cl"></div>';
-  const prog = () => { const n = list.filter((_, i) => S.solved['c_' + st + i]).length; $('#cp').style.width = 100 * n / total + '%'; $('#ct').textContent = 'أنجزت ' + n + ' من ' + total + ' تحديات'; };
-  prog();
-  list.forEach((q, i) => {
-    const id = 'c_' + st + i, c = h('<div class="card"><div class="hd"><span class="tg">' + q.k + '</span><span class="done" ' + (S.solved[id] ? '' : 'hidden') + '>✅ مكتمل</span></div><div></div></div>');
-    $('#cl').append(c);
-    ask(c.lastChild, q, ok => {
-      rec(ok);
-      if (ok && !S.solved[id]) {
-        S.solved[id] = 1; c.querySelector('.done').hidden = false; add(10, 'تحدٍّ: ' + q.k); prog();
-        if (list.every((_, j) => S.solved['c_' + st + j]) && !S.solved['b_' + st]) { S.solved['b_' + st] = 1; add(30, 'إكمال تحديات ' + ST[st]); toast('🎉 أكملت كل تحديات ' + ST[st]); }
-      }
-    });
-  });
-}
-
-function gamesPage(m, sub) {
-  if (needStage(m, 'الألعاب الرياضية')) return;
-  if (GAMES[sub]) {
-    const g = GAMES[sub];
-    m.innerHTML = '<a class="chipl" href="#/games">→ كل الألعاب</a> ' + stageTag() + ' <button class="chipl" id="snd" style="border:0;cursor:pointer;font:inherit"></button>' + '<h1 class="ph">' + g.ic + ' ' + g.n + '</h1><p class="sub">' + g.d + '</p><div class="card" id="gb"></div>';
-    const sb = $('#snd'), us = () => { sb.textContent = S.mute ? '🔇 الصوت متوقف' : '🔊 الصوت يعمل'; }; us(); sb.onclick = () => { S.mute = !S.mute; save(); us(); };
-    g.run($('#gb')); return;
-  }
-  m.innerHTML = '<h1 class="ph">الألعاب الرياضية</h1>' + stageTag() + '<div class="grid" id="gl"></div>';
-  Object.entries(GAMES).forEach(([k, g]) => $('#gl').append(h('<a class="card link" href="#/games/' + k + '">' + ico(g.ic) + '<h3>' + g.n + '</h3><p>' + g.d + '</p><small>' + (S.games[k] != null ? 'أفضل نتيجة: ' + S.games[k] : 'لم تُلعب بعد') + '</small></a>')));
-}
-
-function quiz(m) {
-  if (needStage(m, 'الاختبارات')) return;
-  const st = S.stage, bank = QZ[st], tops = [...new Set(bank.map(x => x[0]))];
-  m.innerHTML = '<h1 class="ph">الاختبارات</h1>' + stageTag() +
-    '<div class="card form" id="qf"><label for="qt">الموضوع</label><select id="qt"><option value="">اختبار شامل</option>' + tops.map(t => '<option>' + t + '</option>').join('') + '</select>' +
-    '<label for="qm">طريقة التصحيح</label><select id="qm"><option value="i">فوري بعد كل سؤال</option><option value="e">بعد انتهاء الاختبار</option></select><button class="btn" id="qs">ابدأ الاختبار</button></div><div id="qa"></div>';
-  $('#qs').onclick = () => start($('#qt').value, $('#qm').value);
-  const qa = $('#qa');
-  function start(t, mode) {
-    const pool = t ? bank.filter(x => x[0] === t) : bank;
-    const qs = shuf(pool).slice(0, t ? 5 : 8).map(x => ({ q: x[1], o: shuf(x[2].map((s, i) => [s, i === x[3]])), sel: null }));
-    let i = 0; $('#qf').hidden = true;
-    const show = () => {
-      const q = qs[i]; qa.innerHTML = '';
-      const c = h('<div class="card"><div class="prog"><span style="width:' + 100 * i / qs.length + '%"></span></div><small>سؤال ' + (i + 1) + ' من ' + qs.length + '</small><p class="q">' + M(q.q) + '</p><div class="opts"></div><p class="fb"></p><button class="btn">' + (i === qs.length - 1 ? 'إنهاء الاختبار' : 'التالي') + '</button></div>');
-      const w = $('.opts', c), f = $('.fb', c);
-      q.o.forEach(([s, ok]) => {
-        const b = h('<button class="opt">' + M(s) + '</button>');
-        b.onclick = () => {
-          if (mode === 'i' && q.sel !== null) return;
-          q.sel = q.o.findIndex(o => o[0] === s);
-          [...w.children].forEach(x => x.classList.remove('pick')); f.textContent = '';
-          if (mode === 'i') {
-            [...w.children].forEach((x, j) => { x.disabled = true; if (q.o[j][1]) x.classList.add('good'); });
-            if (!ok) b.classList.add('bad');
-            f.className = 'fb ' + (ok ? 'ok' : 'no'); f.textContent = ok ? pick(PRAISE) : pick(RETRY);
-          } else b.classList.add('pick');
-        };
-        w.append(b);
-      });
-      $('.btn', c).onclick = () => {
-        if (q.sel === null) { f.className = 'fb warn'; f.textContent = 'اختر إجابة أولًا'; return; }
-        if (i < qs.length - 1) { i++; show(); } else finish();
-      };
-      qa.append(c);
-    };
-    const finish = () => {
-      const n = qs.length, c = qs.filter(q => q.o[q.sel][1]).length, p = Math.round(100 * c / n), pts = c * 5 + (p >= 80 ? 10 : 0);
-      S.right += c; S.wrong += n - c; S.quizzes++; dayS().quiz++; S.bestQuiz = Math.max(S.bestQuiz, p); add(pts, 'اختبار ' + (t || 'شامل') + ' (' + p + '%)'); qchk();
-      qa.innerHTML = '<div class="card center">' + mascot(80) + '<h2>' + (p >= 80 ? '🏆 نتيجة رائعة!' : p >= 50 ? '👍 أداء جيد' : '🌱 بداية جيدة، حاول مجددًا') + '</h2><p class="big">' + c + ' / ' + n + ' — ' + p + '%</p><div class="prog"><span style="width:' + p + '%"></span></div><p>صحيحة: ' + c + ' · خاطئة: ' + (n - c) + ' · النقاط المكتسبة: ' + pts + '</p><button class="btn" id="qr">إعادة الاختبار</button> <button class="btn ghost" id="qx">تغيير الإعدادات</button></div>' +
-        qs.map(q => { const ok = q.o[q.sel][1]; return '<div class="card rev ' + (ok ? 'okb' : 'nob') + '"><p class="q">' + M(q.q) + '</p><p>إجابتك: <b>' + M(q.o[q.sel][0]) + '</b> ' + (ok ? '✅' : '❌') + '</p>' + (ok ? '' : '<p>الصحيحة: <b>' + M(q.o.find(o => o[1])[0]) + '</b></p>') + '</div>'; }).join('');
-      $('#qr').onclick = () => start(t, mode);
-      $('#qx').onclick = () => { qa.innerHTML = ''; $('#qf').hidden = false; };
-    };
-    show();
-  }
-}
-
-function life(m) {
-  m.innerHTML = '<h1 class="ph">الرياضيات في حياتنا</h1><p class="sub">مواقف حقيقية تحتاج إلى حساب. كل موقف تحلّه صحيحًا يمنحك 10 نقاط.</p><div id="ll"></div>';
-  LIFE.forEach((q, i) => {
-    const id = 'l_' + i, c = h('<div class="card"><div class="hd"><h3>' + q.ic + ' ' + q.ti + '</h3><span class="done" ' + (S.solved[id] ? '' : 'hidden') + '>✅</span></div><div></div></div>');
-    $('#ll').append(c);
-    ask(c.lastChild, q, ok => { rec(ok); if (ok && !S.solved[id]) { S.solved[id] = 1; c.querySelector('.done').hidden = false; add(10, 'موقف: ' + q.ti); } });
-  });
-}
-
-function achievements(m) {
-  const next = lvl() === LV.length - 1 ? 'وصلت لأعلى مستوى 👑' : 'تبقّى ' + (150 - S.points % 150) + ' نقطة للمستوى التالي';
-  m.innerHTML = `<h1 class="ph">الإنجازات والنقاط</h1>
-  <div class="card"><h3>المستوى: ${LV[lvl()]}</h3><div class="prog"><span style="width:${lvl() === LV.length - 1 ? 100 : S.points % 150 / 1.5}%"></span></div><p>${next}</p></div>
-  <section class="stats"><div class="stat"><b>${S.points}</b><span>إجمالي النقاط</span></div><div class="stat"><b>${cnt('c_') + cnt('d_')}</b><span>تحديات مكتملة</span></div><div class="stat"><b>${acc()}</b><span>نسبة الإجابات الصحيحة</span></div><div class="stat"><b>${S.right}</b><span>إجابات صحيحة</span></div><div class="stat"><b>${S.quizzes}</b><span>اختبارات منجزة</span></div></section>
-  <h2>🎮 أفضل نتائجك في الألعاب</h2><div class="card" id="bs"></div><h2>الشارات (${S.badges.length}/${BADGES.length})</h2><div class="badges" id="bg"></div><h2>سجل الإنجازات</h2><div class="card"><ul class="log" id="lg"></ul></div><h2>🎓 شهادتك</h2><div class="card form"><label for="nm">اسمك (يظهر في الشهادة)</label><input class="inp" id="nm" maxlength="30" autocomplete="off" style="width:100%;max-width:340px;text-align:start"></div><div id="ct2"></div>
-  <h2>💾 حفظ التقدم</h2><p class="sub">انسخ الرمز لتنقل تقدمك إلى جهاز آخر.</p><div class="row"><button class="btn" id="ex">نسخ رمز التقدم</button><button class="btn ghost" id="im">استعادة من رمز</button></div><br><button class="btn ghost" id="rs">مسح تقدمي والبدء من جديد</button>`;
-  BADGES.forEach(b => $('#bg').append(h('<div class="bdg ' + (S.badges.includes(b.id) ? '' : 'lock') + '"><span>' + b.i + '</span><b>' + b.n + '</b><br><small>' + b.d + '</small></div>')));
-  if (!S.log.length) $('#lg').append(h('<li>لا يوجد سجل بعد. ابدأ بحل تحدٍّ وسيظهر إنجازك هنا.</li>'));
-  S.log.slice(0, 20).forEach(e => {
-    const li = h('<li><span></span><b></b></li>'); li.firstChild.textContent = e.w; li.lastChild.textContent = e.n ? '+' + e.n : '🏅';
-    $('#lg').append(li);
-  });
-  const nm = $('#nm'); nm.value = S.name || '';
-  const nmTxt = () => S.name || 'البطل المتميز';
-  const cert = () => {
-    const c = $('#ct2');
-    if (S.points < 300) { c.innerHTML = '<div class="card center">🔒 اجمع 300 نقطة (مستوى «محلل») لتفتح شهادة التقدير. تبقّى ' + (300 - S.points) + ' نقطة.</div>'; return; }
-    c.innerHTML = '<div class="cert" id="cert"><h2>🏅 شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى</p><h1 id="cn"></h1><p>تقديرًا للتميّز والإنجاز في مبادرة «الرياضيات الذكية» وبلوغ مستوى <b>' + LV[lvl()] + '</b> بإجمالي <b>' + S.points + '</b> نقطة</p>' + mascot(80) + '<p><small>' + new Date().toLocaleDateString('ar') + '</small></p></div><button class="btn" id="pr">طباعة الشهادة</button>';
-    $('#cn').textContent = nmTxt(); $('#pr').onclick = () => window.print();
-  };
-  cert();
-  nm.oninput = () => { S.name = nm.value.trim().slice(0, 30); save(); const cn = $('#cn'); if (cn) cn.textContent = nmTxt(); };
-  Object.entries(GAMES).forEach(([k, g]) => $('#bs').append(h('<div class="qrow"><span>' + g.ic + ' ' + g.n + '</span><b>' + (S.games[k] != null ? S.games[k] : '—') + '</b></div>')));
-  $('#ex').onclick = () => {
-    const c = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-    (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => toast('📋 تم نسخ رمز التقدم'), () => prompt('انسخ هذا الرمز:', c));
-  };
-  $('#im').onclick = () => {
-    const c = prompt('الصق رمز التقدم هنا:'); if (!c) return;
-    try { const o = JSON.parse(decodeURIComponent(escape(atob(c.trim())))); if (typeof o.points !== 'number') throw 0; S = Object.assign(fresh(), o); save(); upd(); route(); toast('✅ تمت استعادة تقدمك'); } catch (e) { toast('الرمز غير صالح'); }
-  };
-  $('#rs').onclick = () => { if (confirm('سيتم حذف كل نقاطك وشاراتك من هذا الجهاز. هل أنت متأكد؟')) { S = fresh(); save(); upd(); route(); } };
-}
-
-function about(m) {
-  m.innerHTML = `<h1 class="ph">عن المبادرة</h1>
-  <div class="card"><h3>الفكرة</h3><p>«الرياضيات الذكية» مبادرة تعليمية تحوّل الرياضيات إلى تجربة رقمية تجمع بين التحدي واللعب والتفكير المنطقي والتطبيقات الواقعية.</p></div>
-  <div class="grid"><div class="card"><h3>🎯 الأهداف</h3><p>تعزيز حب الرياضيات، وتنمية التفكير المنطقي والحساب الذهني، وربط المادة بالحياة اليومية.</p></div>
-  <div class="card"><h3>📈 الأثر التعليمي</h3><p>تغذية راجعة فورية، وتحفيز بالنقاط والشارات دون خصم، وتدرّج في المستوى يشجّع على الاستمرار.</p></div>
-  <div class="card"><h3>🎓 الفئة المستهدفة</h3><p>طلاب وطالبات المراحل الابتدائية والمتوسطة والثانوية، مع محتوى مناسب لكل مرحلة.</p></div></div>
-  <div class="card"><h3>حدود النسخة الحالية</h3><p>يُحفظ التقدم في متصفح الجهاز فقط (LocalStorage)، فلا ينتقل بين الأجهزة ولا يراه المعلم. بدائل مجانية للتوسّع: Google Sheets/Forms لجمع النتائج، أو خدمة Firebase أو Supabase بخطتها المجانية لحسابات وإحصاءات مركزية.</p></div>`;
-}
-
-/* ===== الحسابات (محلية على الجهاز) ===== */
-const uid = n => n.trim().toLowerCase();
-const users = () => jget(UK, {});
-async function hash(p, salt) {
-  try {
-    const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(p), 'PBKDF2', false, ['deriveBits']);
-    const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: e.encode(salt), iterations: 60000, hash: 'SHA-256' }, k, 256);
-    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-  } catch (e) { let v = 5381; const t = salt + p; for (let i = 0; i < t.length; i++) v = ((v << 5) + v + t.charCodeAt(i)) | 0; return 'w' + v; }
-}
-function startSession(id) {
-  const u = users()[id]; KEY = 'smartmath.p.' + id; localStorage.setItem(CK, id);
-  S = Object.assign(fresh(), jget(KEY, {})); touchStreak(); save();
-  document.body.classList.remove('guest');
-  const o = $('#out'); o.hidden = false; o.textContent = '👤 ' + u.n + ' · خروج';
-  o.onclick = () => { localStorage.removeItem(CK); KEY = null; S = fresh(); location.hash = '#/home'; showAuth(); };
-  upd(); route();
-}
-function showAuth(mode) {
-  const reg = mode === 'reg', m = $('#main');
-  document.body.classList.add('guest'); $('#out').hidden = true; m.innerHTML = '';
-  m.innerHTML = `<div class="card auth">${mascot(100)}<h1 class="ph">الرياضيات الذكية</h1><p class="sub">${reg ? 'أنشئ حسابك ليبقى مستواك ونقاطك محفوظة' : 'أهلًا بعودتك! سجّل دخولك لمتابعة رحلتك'}</p>
-  <div class="tabs"><button class="btn ${reg ? 'ghost' : ''}" id="t1">دخول</button><button class="btn ${reg ? '' : 'ghost'}" id="t2">حساب جديد</button></div>
-  <input class="inp" id="an" maxlength="20" autocomplete="username" placeholder="الاسم" aria-label="الاسم">
-  <input class="inp" id="ap" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="كلمة المرور" aria-label="كلمة المرور">
-  ${reg ? '<input class="inp" id="ap2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" aria-label="تأكيد كلمة المرور">' : ''}
-  <p class="fb" id="ae" aria-live="polite"></p><button class="btn big" id="ag">${reg ? 'إنشاء الحساب' : 'دخول'}</button>
-  ${reg ? '' : '<p><button class="chipl" id="fg" style="border:0;cursor:pointer;font:inherit">نسيت كلمة المرور؟</button></p>'}
-  <p class="sub"><small>الحساب محفوظ على هذا الجهاز فقط. لنقل تقدمك إلى جهاز آخر استخدم «رمز التقدم» من صفحة الإنجازات.</small></p></div>`;
-  $('#t1').onclick = () => showAuth('login'); $('#t2').onclick = () => showAuth('reg');
-  const err = t => { const e = $('#ae'); e.className = 'fb no'; e.textContent = t; };
-  const go = async () => {
-    const n = $('#an').value.trim(), p = $('#ap').value, id = uid(n), U = users();
-    if (n.length < 2) return err('اكتب اسمًا من حرفين على الأقل');
-    if (p.length < 4) return err('كلمة المرور 4 أحرف أو أرقام على الأقل');
-    $('#ag').disabled = true;
-    try {
-      if (reg) {
-        if (p !== $('#ap2').value) return err('كلمتا المرور غير متطابقتين');
-        if (U[id]) return err('هذا الاسم مستخدم، اختر اسمًا آخر أو سجّل الدخول');
-        const salt = Math.random().toString(36).slice(2), old = !Object.keys(U).length && jget(OLD, null);
-        U[id] = { n, salt, hash: await hash(p, salt) }; localStorage.setItem(UK, JSON.stringify(U));
-        localStorage.setItem('smartmath.p.' + id, JSON.stringify(Object.assign(fresh(), old || {}, { name: n })));
-        startSession(id);
-      } else {
-        const u = U[id];
-        if (!u || await hash(p, u.salt) !== u.hash) return err('الاسم أو كلمة المرور غير صحيحة');
-        startSession(id);
-      }
-    } finally { const b = $('#ag'); if (b) b.disabled = false; }
-  };
-  $('#ag').onclick = go; m.querySelectorAll('.inp').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go(); });
-  const fg = $('#fg');
-  if (fg) fg.onclick = () => {
-    const n = $('#an').value.trim(), id = uid(n), U = users();
-    if (!U[id]) return err('اكتب اسم حسابك أولًا في خانة الاسم');
-    if (confirm('لا يمكن استرجاع كلمة المرور. هل تريد حذف حساب «' + n + '» وتقدمه من هذا الجهاز لتنشئه من جديد؟ (يمكنك استعادة تقدمك لاحقًا إن كنت نسخت «رمز التقدم»)')) {
-      delete U[id]; localStorage.setItem(UK, JSON.stringify(U)); localStorage.removeItem('smartmath.p.' + id); showAuth('reg');
-    }
-  };
-}
-
-/* ===== التوجيه ===== */
-let cleanup = null;
-const setCleanup = f => { cleanup = f; };
-const PAGES = { home, stage: stagePage, challenges, games: gamesPage, quiz, life, achievements, about };
-function route() {
-  if (!KEY) { showAuth(); return; }
-  ci = 0; if (cleanup) { cleanup(); cleanup = null; }
-  const [, name = 'home', sub] = location.hash.replace('#', '').split('/');
-  const key = PAGES[name] ? name : 'home', m = $('#main');
-  m.innerHTML = '';
-  PAGES[key](m, sub);
-  document.querySelectorAll('#nav a').forEach(a => a.dataset.k === key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  window.scrollTo(0, 0);
-}
-
-$('#nav').innerHTML = NAV.map(([k, n, ic]) => '<a href="#/' + k + '" data-k="' + k + '">' + ic + ' ' + n + '</a>').join('');
-window.addEventListener('hashchange', route);
-const cur = localStorage.getItem(CK);
-if (cur && users()[cur]) startSession(cur); else route();
-
+document.addEventListener('keydown',e=>{const b=document.querySelectorAll('.path');if(b.length&&/^[1-3]$/.test(e.key)){const n=b[+e.key-1];n&&n.click()}});
+bar();intro();
 </script>
 </body>
 </html>
