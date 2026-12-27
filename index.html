@@ -77,6 +77,16 @@ h2{font-size:clamp(34px,9vw,56px);font-weight:800;margin:0 0 14px;line-height:1.
 .sheet img{width:100%;border-radius:10px;margin:14px 0}
 @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}.scr{padding-top:50px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.story span,.path{opacity:1}}
+.fz{position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:8;background:#211B3Dcc;border:1px solid #9475F566;border-radius:99px;padding:5px 12px;font-size:12px}
+.why{border-bottom:1px solid var(--m);padding:10px 0}.why summary{cursor:pointer;color:var(--t)}.why p{margin:6px 0 0;font-size:14px;line-height:1.9}
+.wi{background:none;border:1px solid var(--p);border-radius:99px;font-size:12px;padding:0 10px;margin-right:6px}
+.big,.title,h2{letter-spacing:0;line-height:1.55;padding-bottom:.12em}
+section.ch p.en{letter-spacing:0;font-size:18px}
+html[dir=ltr] .path{text-align:left}html[dir=ltr] .out{border-right:0;border-left:3px solid var(--t);padding:6px 0 6px 18px}
+html[dir=ltr] .rules li{border-right:0;border-left:2px solid var(--t);padding-left:14px}
+.lg{position:fixed;right:10px;left:auto}
+.big,.title,.ch .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--s);-webkit-text-fill-color:var(--s);line-height:1.7;padding:0 .15em .2em;overflow:visible}
+.ch .big{font-size:clamp(44px,13vw,96px)}
 </style>
 </head>
 <body>
@@ -89,19 +99,23 @@ const CH={1:{n:'المدينة',k:'city'},2:{n:'العالم الرقمي',k:'di
 const SC=[
 {c:1,title:'الحديقة',text:'تمرّ بحديقة عامة عند الغروب، فترى شخصًا يترك مخلفاته على العشب ثم يمضي في حديثه بهدوء.',o:[
 {t:'تكمل طريقك؛ ليس هذا شأنك.',fx:{s:0,r:0,t:0},out:'المكان بقي كما تركه الشخص، والموقف مرّ دون أثر. التجاهل لا يضرّ أحدًا فورًا، لكنه يعني أن الحديقة ستبقى على حالها حتى يأتي غيرك.'},
-{t:'تقترب بهدوء وتذكّره بلطف إن بدا الموقف آمنًا.',fx:{s:3,r:2,t:3},out:'الأسلوب المحترم يمنح الشخص فرصة ليصحّح تصرفه دون إحراج. تقدير السلامة أولًا جزء من القرار المسؤول، فإن لم يكن آمنًا فإبلاغ المسؤولين خيار مناسب.'},
-{t:'تصوّره وتنشر صورته ليراها الناس.',fx:{s:0,r:1,t:0},fl:'shame',out:'نشر صورة شخص دون إذنه قد يعرّضه للإساءة، ويحوّل ملاحظة بسيطة إلى تشهير. المخلفات بقيت مكانها، والخصوصية تضررت.'}]},
+{t:'تذكّره بلطف إن بدا الموقف آمنًا، مع احتمال أن يردّ عليك بحدّة.',fx:{s:3,r:2,t:3},out:'الأسلوب المحترم يمنح الشخص فرصة ليصحّح تصرفه دون إحراج. تقدير السلامة أولًا جزء من القرار المسؤول، فإن لم يكن آمنًا فإبلاغ المسؤولين خيار مناسب.'},
+{t:'تصوّره وتنشر الصورة ليكون عبرة لغيره.',fx:{s:0,r:1,t:0},fl:'shame',out:'نشر صورة شخص دون إذنه قد يعرّضه للإساءة، ويحوّل ملاحظة بسيطة إلى تشهير. المخلفات بقيت مكانها، والخصوصية تضررت.'}]},
 {c:1,title:'المنحدر المسدود',text:'عند مدخل مرفق عام، يقف شخص على كرسي متحرك أمام منحدر سدّته دراجات متروكة، ويبدو أنه يحاول المرور.',o:[
 {t:'تمضي إلى وجهتك فقد يوجد أحد أقرب منك.',fx:{s:0,t:0},out:'ربما يصل غيرك، وربما لا. المواقف التي نظنها «شأن غيرنا» هي غالبًا التي تنتظر أول من يلاحظ.'},
-{t:'تسأله إن كان يرغب في مساعدة، ثم تتصرف بحسب ما يقوله.',fx:{s:3,r:1,t:3},out:'السؤال قبل المساعدة يحفظ كرامة الشخص ويجعله صاحب القرار. بعد ذلك تُبعد الدراجات وتبلّغ المسؤول عن المكان ليبقى المنحدر متاحًا.'},
+{t:'تسأله إن كان يريد مساعدة، رغم أنك متأخر عن موعدك.',fx:{s:3,r:1,t:3},fl:'ramp',out:'السؤال قبل المساعدة يحفظ كرامة الشخص ويجعله صاحب القرار. بعد ذلك تُبعد الدراجات وتبلّغ المسؤول عن المكان ليبقى المنحدر متاحًا.'},
 {t:'تدفع كرسيه مباشرة دون أن تسأل لتسرّع الأمر.',fx:{s:1,t:1},out:'النية طيبة لكن التصرف دون إذن قد يربكه ويسلبه استقلاله. المساعدة الجيدة تبدأ بالاستماع لما يحتاجه الشخص فعلًا.'}]},
 {c:1,title:'المقعد المكسور',text:'في ملعب الحي، ترى مراهقين يتسلقون لوحة الإرشادات ويكسرون مقعدًا خشبيًا للتسلية.',o:[
 {t:'تضحك معهم وتصوّر المقطع لتنشره.',fx:{r:0,s:0,d:0},out:'المقعد ملك للجميع، وكسره يحرم غيرك من استخدامه. وتصوير الموقف للتسلية يضيف ضررًا آخر.'},
 {t:'تبلّغ إدارة المرفق بالعطل دون أن تذكر شخصًا بعينه.',fx:{r:3,s:2,t:2},out:'الإبلاغ عن العطل يصلح الضرر دون أن تتحول إلى قاضٍ على أشخاص. إدارة المرفق هي الجهة المناسبة لاتخاذ الإجراء.'},
 {t:'تقول لهم باحترام إن المقعد يخدم الحي كله، إن بدا الموقف آمنًا.',fx:{s:2,r:1,t:2},out:'الحوار الهادئ ينجح كثيرًا مع الصغار. وإن لم يتوقفوا فالإبلاغ هو الخطوة التالية.'}]},
+{c:1,title:'الموقف المخصص',text:'المواقف ممتلئة أمام الصيدلية، وتحتاج دواءً لأهلك بسرعة. لا يبقى إلا موقف ذوي الإعاقة.',o:[
+{t:'تقف فيه دقيقتين فقط وتترك السيارة تعمل.',fx:{t:1},out:'الدقيقتان قد تكونان هما وقت وصول من يحتاج الموقف فعلًا. الاستعجال مفهوم، لكنه لا يجعل الموقف لك.'},
+{t:'تبحث عن موقف أبعد وتمشي، ولو تأخر الدواء قليلًا.',fx:{r:3,s:2,t:3},out:'بقي الموقف لمن لا يستطيع المشي مسافة أطول. دفعت دقائق من وقتك مقابل حق غيرك.'},
+{t:'تطلب من الصيدلي تجهيز الدواء وأنت تنتظر في مكان مسموح.',fx:{r:2,t:3,s:1},out:'حل عملي يراعي حاجتك وحق غيرك، بشرط ألا تعطّل حركة السير.'}]},
 {c:2,title:'خبر عاجل',text:'تصلك رسالة في مجموعة عائلية: «عاجل! أُغلقت المدارس غدًا»، دون ذكر مصدر، ومعها طلب بإعادة الإرسال لأكبر عدد.',o:[
-{t:'تعيد نشرها فوراً؛ الأفضل أن يعرف الجميع مبكرًا.',fx:{d:0,t:0},out:'الخبر غير الموثق ينتشر أسرع من تصحيحه، وقد يربك أسرًا كثيرة. السرعة في النشر ليست دليلًا على الصحة.'},
-{t:'تبحث عن الخبر في حساب رسمي موثوق قبل أي خطوة.',fx:{d:3,t:3},out:'التحقق من المصدر هو أقوى خطوة في الوعي الرقمي. إن لم تجد تأكيدًا، فعدم النشر هو القرار الأسلم، ويمكنك إخبار المجموعة بأنك لم تجد ما يؤكد الخبر.'},
+{t:'تعيد نشرها فوراً؛ الأفضل أن يعرف الجميع مبكرًا.',fx:{d:0,t:0},fl:'rumor',out:'الخبر غير الموثق ينتشر أسرع من تصحيحه، وقد يربك أسرًا كثيرة. السرعة في النشر ليست دليلًا على الصحة.'},
+{t:'تتأكد من حساب رسمي أولًا، حتى لو سبقك غيرك وأرسلها.',fx:{d:3,t:3},out:'التحقق من المصدر هو أقوى خطوة في الوعي الرقمي. إن لم تجد تأكيدًا، فعدم النشر هو القرار الأسلم، ويمكنك إخبار المجموعة بأنك لم تجد ما يؤكد الخبر.'},
 {t:'ترسلها للآخرين مع عبارة «لا أعلم مدى صحتها».',fx:{d:1,t:1},out:'التحذير يخفّف الضرر قليلًا، لكن الرسالة تنتقل بصيغتها الأصلية وتصل لمن لا يقرأ التحذير. التحقق قبل الإرسال أفضل من الاعتذار بعده.'}]},
 {c:2,title:'صورة غير مأذونة',text:'يصلك مقطع يُتداول لشخص يعرفه بعض الناس، وقد صُوّر دون علمه في موقف محرج.',v:{shame:'تتذكر ما فعلته في الحديقة حين نشرت صورة شخص دون إذنه، والآن ترى مقطعًا مشابهًا يتنقل بين الأصدقاء. '},o:[
 {t:'تشاركه مع بعض أصدقائك؛ الجميع يفعل ذلك.',fx:{d:0,s:0},out:'كل مشاركة تزيد من انتشار ما قد يؤذي صاحبه. «الجميع يفعل» لا تجعل الفعل صحيحًا.'},
@@ -110,13 +124,13 @@ const SC=[
 {c:2,title:'رابط الجائزة',text:'تصلك رسالة نصية: «مبروك! ربحت جائزة، افتح الرابط وأدخل بياناتك خلال ساعة».',o:[
 {t:'تفتح الرابط لتتأكد؛ لا ضرر من النظر.',fx:{d:0,t:1},out:'فتح الرابط قد يعرّضك لمواقع احتيالية. المحتالون يعتمدون على الاستعجال ليدفعوك للتصرف قبل التفكير.'},
 {t:'تحذف الرسالة وتبلّغ عنها كرسالة مزعجة.',fx:{d:3,t:3,s:1},out:'الجوائز الحقيقية لا تطلب بياناتك عبر رابط مجهول. والإبلاغ يحمي من تصله الرسالة بعدك.'},
-{t:'تدخل بياناتك فالمهلة قصيرة وقد تفوتك الجائزة.',fx:{d:0,t:0},out:'المهلة القصيرة أسلوب للضغط. إدخال بياناتك قد يمنح المحتال وصولًا لحساباتك، وإن حدث ذلك فالحل تغيير كلمات المرور والإبلاغ فورًا.'}]},
-{c:3,title:'الطالب الجديد',text:'في أول أسبوع دراسي، تلاحظ طالبًا جديدًا يجلس وحده في الاستراحة ولا يعرف أحدًا.',o:[
+{t:'تدخل بياناتك فالمهلة قصيرة وقد تفوتك الجائزة.',fx:{d:0,t:0},fl:'hack',out:'المهلة القصيرة أسلوب للضغط. إدخال بياناتك قد يمنح المحتال وصولًا لحساباتك، وإن حدث ذلك فالحل تغيير كلمات المرور والإبلاغ فورًا.'}]},
+{c:3,title:'الطالب الجديد',v:{rumor:'يتصل بك قريب قلقان: غاب ابنه عن المدرسة بسبب الرسالة اللي أعدت نشرها، والمدرسة كانت مفتوحة. بعدها تلاحظ: '},text:'في أول أسبوع دراسي، تلاحظ طالبًا جديدًا يجلس وحده في الاستراحة ولا يعرف أحدًا.',o:[
 {t:'تدعوه ليجلس معكم وتعرّفه على المجموعة.',fx:{s:3,t:2},out:'بادرة بسيطة تصنع فرقًا كبيرًا في أيام الغربة الأولى. وعرضك دون إلحاح يترك له حرية أن يقبل الآن أو لاحقًا.'},
 {t:'تنتظر أن يبدأ هو بالحديث.',fx:{s:0,t:1},out:'قد ينتظر هو أيضًا. من يلاحظ أولًا غالبًا هو الأقدر على كسر الصمت.'},
 {t:'تطلب من زميل قريب منه أن يتحدث معه بدلًا عنك.',fx:{s:1,t:1},out:'تفكيرك فيه جيد، لكن الأثر يكون أكبر حين تبادر بنفسك. يمكنك أن تبدأ ثم تشرك الآخرين.'}]},
-{c:3,title:'جهاز الخدمة',text:'عند جهاز خدمة ذاتية في مكان عام، يحاول رجل مسن إنجاز معاملة ويبدو أنه لا يعرف الخطوات.',o:[
-{t:'تشرح له الخطوات بصوت هادئ وتدعه ينفذها بنفسه.',fx:{s:3,t:3},out:'الشرح دون أخذ الجهاز من يده يحفظ استقلاله ويساعده في المرة القادمة. ومن المهم ألا تطّلع على بياناته الشخصية.'},
+{c:3,title:'جهاز الخدمة',v:{hack:'تصلك رسائل دخول غريبة على حسابك منذ أدخلت بياناتك في رابط الجائزة، فتغيّر كلمة المرور. ثم ترى موقفًا آخر: '},text:'عند جهاز خدمة ذاتية في مكان عام، يحاول رجل مسن إنجاز معاملة ويبدو أنه لا يعرف الخطوات.',o:[
+{t:'تشرح له الخطوات وتدعه ينفذها، والطابور خلفك ينتظر.',fx:{s:3,t:3},out:'الشرح دون أخذ الجهاز من يده يحفظ استقلاله ويساعده في المرة القادمة. ومن المهم ألا تطّلع على بياناته الشخصية.'},
 {t:'تنفذ المعاملة بدلًا عنه لتنتهي بسرعة.',fx:{s:1,t:0},out:'الإنجاز السريع يريحه الآن، لكنه قد يحتاج مساعدة في كل مرة. كما أن إدخال بياناته نيابة عنه يتطلب ثقة كبيرة.'},
 {t:'تقترح عليه أن يسأل الموظف.',fx:{s:1,r:1,t:1},out:'توجيهه إلى الموظف خيار معقول، خصوصًا في المعاملات الحساسة. وإن بدا متعبًا فالبقاء بجانبه حتى يصل للموظف أكرم.'}]},
 {c:3,title:'خلاف في الطابور',text:'يرتفع صوت شخصين في طابور مزدحم بسبب خلاف على الدور، ويبدأ الناس بالتجمع حولهما.',o:[
@@ -126,7 +140,7 @@ const SC=[
 {c:4,title:'الصنبور',text:'في دورة مياه عامة، ترى صنبورًا يسيل منه الماء بلا توقف، ولا أحد غيرك في المكان.',o:[
 {t:'تغلقه بنفسك وتغسل يديك كما جئت لتفعل.',fx:{e:3,t:2},out:'حركة صغيرة تحافظ على مورد مشترك. وإن كان العطل يمنع الإغلاق فالخطوة التالية إبلاغ المسؤولين.'},
 {t:'تتجاهله؛ المياه متوفرة والمكان ليس بيتك.',fx:{e:0,t:0},out:'المرافق العامة ملك للجميع، وما يضيع فيها يتحمل المجتمع كلفته. قلة الاكتراث تتحول مع التكرار إلى عادة.'},
-{t:'تغلقه وتخبر موظف الصيانة بالعطل قبل أن تغادر.',fx:{e:2,r:3,s:2,t:3},out:'إغلاق الصنبور يحلّ لحظته، والإبلاغ يحلّ المشكلة لمن يأتي بعدك. هنا اجتمع حرصك على المورد واحترام نظام الصيانة.'}]},
+{t:'تغلقه وتخبر موظف الصيانة بالعطل قبل أن تغادر.',fx:{e:2,r:3,s:2,t:3},fl:'tap',out:'إغلاق الصنبور يحلّ لحظته، والإبلاغ يحلّ المشكلة لمن يأتي بعدك. هنا اجتمع حرصك على المورد واحترام نظام الصيانة.'}]},
 {c:4,title:'بقايا الطعام',text:'تنتهي من وجبتك في مطعم ويبقى أمامك طعام لم تأكله.',o:[
 {t:'تطلب تغليف ما تبقى لتأخذه معك.',fx:{e:3,t:2},out:'أخذ الباقي يقلل الهدر ويوفّر عليك وجبة لاحقة. المهم أن تحفظه بشكل آمن حتى لا يفسد.'},
 {t:'تضعه في الحاوية المخصصة إن وُجدت، وتتبع تعليمات المكان.',fx:{e:2,r:2,t:1},out:'فرز النفايات يسهّل معالجتها، واتباع تعليمات المكان جزء من احترامه.'},
@@ -135,28 +149,35 @@ const SC=[
 {t:'تضعها فوق السلة الممتلئة لتبدو مرتبة.',fx:{e:0,r:0,t:0},out:'ما يوضع فوق السلة الممتلئة تعبث به الرياح فيعود إلى الأرض. المظهر المرتب المؤقت لا يحلّ المشكلة.'},
 {t:'تحملها إلى سلة أخرى وتبلّغ عن امتلاء الأولى.',fx:{e:3,r:2,s:1,t:3},out:'حمل النفايات إلى مكان مناسب قرار بسيط ومسؤول. والإبلاغ يساعد الجهات المعنية على إفراغ السلة في وقتها.'},
 {t:'تتركها بجانب السلة فعمال النظافة سيأتون على كل حال.',fx:{e:1,r:0,t:0},out:'النظافة مسؤولية مشتركة، وما تتركه يزيد عمل الآخرين. الأقرب أن تبحث عن سلة بديلة.'}]},
-{c:5,title:'مبادرة الحي',text:'يعلن الحي عن مبادرة لتنظيف الساحة العامة صباح السبت، وعندك خطة شخصية في الوقت نفسه.',o:[
+{c:5,title:'مبادرة الحي',v:{ramp:'يعرفك رجل على الكرسي المتحرك، الذي ساعدته صباحًا، ويخبرك أنه من منظّمي المبادرة. '},text:'يعلن الحي عن مبادرة لتنظيف الساحة العامة صباح السبت، وعندك خطة شخصية في الوقت نفسه.',o:[
 {t:'تعتذر؛ خطتك لا تتحمل التأجيل.',fx:{s:1,r:1,t:2},out:'الاعتذار الصادق ليس تقصيرًا. يمكنك دعم المبادرة بطريقة أخرى، كنشر موعدها بين جيرانك أو المساهمة في وقت لاحق.'},
-{t:'تشارك ساعة واحدة وتكمل خطتك بعدها.',fx:{s:3,r:2,e:2,t:3},out:'الموازنة بين وقتك واحتياج الحي قرار ناضج. مساهمة محددة وواضحة أفضل من التزام كبير لا تستطيع الوفاء به.'},
+{t:'تشارك ساعة وتؤجّل بداية خطتك، وقد يزعل من ينتظرك.',fx:{s:3,r:2,e:2,t:3},out:'الموازنة بين وقتك واحتياج الحي قرار ناضج. مساهمة محددة وواضحة أفضل من التزام كبير لا تستطيع الوفاء به.'},
 {t:'تحضر لتلتقط صورًا للمبادرة فقط.',fx:{s:1,t:0},out:'التوثيق يفيد أحيانًا، لكن الصورة وحدها لا تنظّف الساحة. الأثر يبدأ حين تشارك بعمل فعلي ولو صغير.'}]},
 {c:5,title:'لافتة الهدوء',text:'في مكتبة عامة تشترط الهدوء، يتحدث شخص بصوت عالٍ في الهاتف، وعلى الباب لافتة تمنع ذلك.',o:[
 {t:'تتجاهل الأمر فالمكان واسع.',fx:{r:0,s:0,t:0},out:'الصوت العالي يقطع تركيز الجميع، والتعليمات وُضعت ليستفيد الكل من المكان.'},
 {t:'تشير إلى اللافتة وتطلب منه بلطف الخروج للمكالمة.',fx:{r:3,s:2,t:2},out:'التذكير اللطيف بالنظام يغني عن التصعيد، وكثيرون لا ينتبهون للافتة أصلًا.'},
 {t:'تخبر موظف المكتبة بما رأيت.',fx:{r:3,s:1,t:2},out:'إبلاغ المسؤول عن المكان خيار مناسب إن لم تفضّل الحديث المباشر، فهو المخوّل بتطبيق النظام.'}]},
-{c:5,title:'الموعد الأخير',text:'بقي موعد واحد في عيادة الحي. تعلم أن جارتك المسنّة تحتاجه أكثر منك، ولديك موعد بديل بعد أسبوع لا يضرك.',o:[
+{c:5,title:'الموعد الأخير',v:{tap:'يشكرك موظف الصيانة لأن بلاغك عن الصنبور وفّر ماءً كثيرًا. بعدها: '},text:'بقي موعد واحد في عيادة الحي. تعلم أن جارتك المسنّة تحتاجه أكثر منك، ولديك موعد بديل بعد أسبوع لا يضرك.',o:[
 {t:'تحجز الموعد لنفسك؛ من سبق فله الحق.',fx:{r:1,t:1},out:'الحجز بالدور حقك ولا ضرر فيه. لكن إذا علمت بحاجة أشد، فالبحث عن توازن يخدم الطرفين خطوة أنضج.'},
 {t:'تخبرها بالموعد المتاح وتأخذ أنت البديل.',fx:{s:3,r:1,t:3},out:'وازنتَ بين حاجتك وحاجتها دون أن يتضرر أحد. وأنت لم تتنازل عن حقك، بل اخترت ما يناسب الطرفين.'},
 {t:'تتنازل عن كل شيء دون أن تفكر في حاجتك.',fx:{s:1,t:1},out:'العطاء جميل، لكن التوازن يعني أن تعرف حاجتك أيضًا. هنا كان الموعد البديل يحلّ الأمر للطرفين.'}]}
 ];
+const AR=SC.map(x=>x.title);
+let LANG='ar';try{LANG=localStorage.getItem('qarar_lang')||'ar'}catch(e){}
+const EN=[["The Park", "At sunset you pass a public park and see someone leave litter on the grass, then carry on chatting.", "Keep walking; it is not your business.", "Nothing changed. Ignoring it hurts no one right away, but the park stays that way until someone else acts.", "Remind them kindly if it seems safe, though they may snap at you.", "A respectful approach lets them fix it without embarrassment. Safety comes first; otherwise tell the staff.", "Film them and post it as a lesson to others.", "Posting someone without permission can expose them to abuse. The litter stayed and privacy was harmed."], ["The Blocked Ramp", "A person in a wheelchair is facing a ramp blocked by abandoned bikes.", "Move on; someone closer will help.", "Maybe someone will, maybe not. \"Not my job\" moments wait for whoever notices first.", "Ask if they want help, even though you are running late.", "Asking first protects their dignity. Then you clear the bikes and tell the site manager.", "Push the chair at once without asking, to save time.", "Kind intention, but acting without consent can unsettle them and take away independence."], ["The Broken Bench", "At the local playground, teenagers are breaking a wooden bench for fun.", "Laugh along and film it to post.", "The bench belongs to everyone, and filming adds more harm.", "Report the damage to management without naming anyone.", "Reporting fixes the damage without you judging people.", "Tell them respectfully the bench serves everyone, if it seems safe.", "Calm talk often works. If not, report it."], ["The Reserved Space", "The pharmacy parking is full and your family needs medicine quickly. Only the disabled space is left.", "Park there for two minutes with the engine on.", "Those two minutes may be exactly when someone who needs it arrives.", "Find a farther space and walk, even if the medicine is delayed.", "The space stayed for those who cannot walk far. You paid a few minutes for someone's right.", "Ask the pharmacist to prepare it while you wait somewhere permitted.", "A practical fix, as long as you do not block traffic."], ["Breaking News", "A family group message says: \"Urgent! Schools closed tomorrow\", with no source, asking you to forward it.", "Forward it now so everyone knows early.", "Unverified news spreads faster than corrections.", "Check an official account first, even if others send it before you.", "Checking the source is the strongest digital habit. If unconfirmed, do not forward.", "Forward it with \"not sure if this is true\".", "The warning helps a little, but the message still travels."], ["Without Permission", "A clip is going around of someone filmed secretly in an embarrassing moment.", "Share it with a few friends; everyone does.", "Every share spreads the harm.", "Do not share it; report it and gently tell the sender.", "The chain should stop with you. Reporting helps remove it.", "Mock it in a comment without reposting.", "Mockery keeps it alive and adds to the harm."], ["The Prize Link", "A text says: \"You won! Open the link and enter your details within an hour.\"", "Open the link just to look.", "It may lead to a scam site. Scammers rely on urgency.", "Delete it and report it as spam.", "Real prizes do not ask for details through unknown links.", "Enter your details before time runs out.", "The deadline is pressure. Change your passwords and report at once."], ["The New Student", "A new student sits alone at break and knows no one.", "Invite them to join and introduce them.", "A small gesture makes a big difference, with no pressure.", "Wait for them to start talking.", "They may be waiting too.", "Ask a classmate near them to talk instead.", "Thoughtful, but it means more when you start."], ["The Service Kiosk", "An elderly man is struggling with a self-service machine.", "Explain the steps and let him do it, while the queue waits behind you.", "He keeps his independence and learns for next time. Do not look at his private data.", "Do it for him to finish quickly.", "It helps now, but he may need help every time.", "Suggest he ask an employee.", "Reasonable, especially for sensitive transactions."], ["The Queue", "Two people start shouting over whose turn it is, and a crowd gathers.", "Film it for others to see.", "Filming raises tension and harms both people's dignity.", "Calm things down and suggest asking the staff to decide.", "A neutral party ends it early. A calm word is usually enough.", "Walk away; it is not your business.", "Fine if violence seems near. If it grows, call security."], ["The Tap", "In a public restroom a tap is running and no one is there.", "Turn it off and wash your hands.", "A small act that saves a shared resource. If broken, report it.", "Ignore it; this is not your home.", "The community pays for what is wasted.", "Turn it off and tell maintenance before leaving.", "You solved it for now and for whoever comes next."], ["Leftovers", "You finish your meal with food left over.", "Ask to have it packed.", "Less waste and a meal for later. Store it safely.", "Put it in the proper bin and follow the venue rules.", "Sorting waste helps processing.", "Leave it on the table and go.", "It adds work for staff and wastes good food."], ["The Full Bin", "You have empty bottles and the nearby bin is completely full.", "Balance them on top.", "The wind will put them back on the ground.", "Carry them to another bin and report the full one.", "Simple and responsible, and it gets the bin emptied.", "Leave them beside it for the cleaners.", "Cleanliness is shared; this adds to others' work."], ["The Initiative", "Your neighbourhood is cleaning the square on Saturday, when you already have plans.", "Apologise; your plan cannot move.", "An honest apology is fine. You can still help another way.", "Join for an hour and delay your plan, even if someone waiting gets annoyed.", "A clear, limited contribution is a mature balance.", "Show up only to take photos.", "Photos do not clean the square."], ["The Quiet Sign", "In a library, someone talks loudly on the phone despite the sign.", "Ignore it; the place is big.", "The noise breaks everyone's focus.", "Point to the sign and kindly ask them to step out.", "A gentle reminder avoids escalation.", "Tell the librarian.", "The staff are the ones to apply the rule."], ["The Last Appointment", "One clinic slot is left. Your elderly neighbour needs it more; your next option in a week is fine for you.", "Book it; first come, first served.", "It is your right, but balancing needs is more mature.", "Tell her about the slot and take the later one.", "Both needs are met and no one is harmed.", "Give up everything without thinking of your needs.", "Generous, but balance includes knowing your own needs."]],EV={"rumor": "A worried relative calls: his son skipped school because of the message you forwarded, and school was open. Then you notice: ", "hack": "Strange login alerts have arrived since you used the prize link, so you change your password. Then: ", "shame": "You remember posting that person from the park, and now a similar clip is going around. ", "ramp": "The man in the wheelchair you helped recognises you; he is one of the organisers. ", "tap": "The maintenance worker thanks you: your report saved a lot of water. Then: "},UI=[["القرار الصغير يتكرر عند كثيرين فيتحول إلى سلوك عام. حين تسأل قبل أن تساعد، وتتحقق قبل أن تنشر، وتبلّغ قبل أن تغادر، فأنت تصنع بيئة أكثر أمانًا لمن حولك. هذا التقرير يصف قراراتك في تجربة افتراضية فقط، ولا يحكم عليك كشخص.", "Small choices repeated by many become habits. This report describes choices in a simulation only; it does not judge you as a person."], ["لكل خيار نقاط في بُعد أو أكثر. نسبة كل بُعد هي نقاطك مقسومة على أعلى نقاط ممكنة فيه. النسب تصف اختياراتك في المحاكاة فقط وليست مقياسًا علميًا للشخصية.", "Each option scores one or more areas, divided by the maximum possible. This is not a scientific personality measure."], ["التوعية بالمواطنة المسؤولة تُقدَّم غالبًا قراءةً وحفظًا، بينما نحتاج إلى فهم أثر قراراتنا في مواقف واقعية.", "Citizenship is often taught by reading and memorising, while we need to grasp real impact."], ["في كل يوم نتخذ عشرات القرارات، بعضها يبدو بسيطًا، لكنه قد يترك أثرًا يتجاوزنا. اليوم، أنت صاحب القرار.", "We make dozens of decisions daily. Some seem small, yet reach beyond us. Today, you decide."], ["تعزيز المسؤولية الاجتماعية والوعي الرقمي واحترام الأنظمة والمحافظة على الموارد والتفكير النقدي.", "Strengthen social responsibility, digital awareness, respect for rules, resource care and critical thinking."], ["محاكاة تفاعلية تعيش فيها يومًا افتراضيًا داخل المجتمع وتتخذ قرارات في مواقف يومية.", "An interactive simulation of a day of everyday decisions."], ["أن يتأمل المستخدم قراراته اليومية. لا ندّعي نتائج محققة قبل وجود بيانات حقيقية.", "Reflection on daily choices. We claim no results without real data."], ["تحويل التوعية إلى تجربة: تختار، ترى الأثر، ثم تقرأ تقريرًا عن قراراتك.", "Turn awareness into experience: choose, see the effect, read your report."], ["مواقف قصيرة، ثم قرار، ثم تفسير، ثم تقرير بخمسة أبعاد يمكن حفظه كصورة.", "Short situations, a decision, an explanation, then a five-area report saved as an image."], ["وما زالت مجموعة العائلة تتحدث عن الخبر الذي لم يكن صحيحًا. ", "The family group is still discussing the false news. "], ["وتتذكر الصورة التي نشرتها، وكيف كان الحوار سيغيّر الموقف. ", "You remember the photo you posted, and how talking could have changed things. "], ["اضغط على الصورة مطولًا (أو انقر بزر الفأرة الأيمن) لحفظها.", "Long-press or right-click the image to save it."], ["تمرّ بالساحة وتفكر كيف يمكنك المشاركة في المرة القادمة. ", "Passing the square, you think about joining next time. "], ["ملت إلى حفظ حقوق الجميع بالتعليمات والجهات المسؤولة.", "You protected everyone's rights through rules and staff."], ["تمرّ بالساحة فتجدها أنظف، وأنت ممن شاركوا في ذلك. ", "The square is cleaner, and you helped. "], ["كشفت التجربة مواضع يمكن أن تتغير فيها زاوية النظر.", "The experience revealed places to see differently."], ["هذا التقرير يصف قراراتك في تجربة افتراضية فقط.", "This report describes choices in a simulation only."], ["الطلاب والشباب وكل من يهتم بالمواطنة المسؤولة.", "Students, youth and anyone interested in responsible citizenship."], ["لا نطلب بريدًا ولا رقمًا ولا أي بيانات شخصية.", "No email, number or personal data required."], ["تميّزت بالتأنّي قبل النشر والضغط على الروابط.", "You paused before posting or clicking."], ["حافظت على توازن عالٍ في الأبعاد الخمسة كلها.", "You stayed strong in all five areas."], ["لا توجد إجابات شكلية؛ المهم فهم أثر القرار.", "What matters is understanding the impact."], ["أقوى ما ظهر في يومك انتباهك للناس من حولك.", "Your strongest trait was noticing people around you."], ["برز حرصك على الماء والطعام ونظافة المكان.", "You cared for water, food and clean spaces."], ["لا يوجد بُعد أقل من 70٪ في هذه الجولة.", "No area below 70% this run."], ["في النهاية ستحصل على تقرير عن تجربتك.", "You get a report at the end."], ["كنت توازن بين العواقب قبل أن تختار.", "You weighed consequences before choosing."], ["وتصلك رسالة شكر من الطالب الجديد. ", "The new student sends a thank-you. "], ["في آخر اليوم تجلس لتراجع ما حدث. ", "At the end of the day you look back. "], ["ما الذي يربط قراراتك بالمجتمع؟", "How do your decisions touch society?"], ["كل قرار يؤثر في مسار الأحداث.", "Decisions can affect later events."], ["الخط المتقطع: جولتك السابقة.", "Dashed line: your previous run."], ["قرار واحد قد يصنع فرقًا.", "One decision can make a difference."], ["ستواجه مواقف متنوعة.", "You will face different situations."], ["قراراتك في هذا اليوم", "Your decisions today"], ["المسؤولية الاجتماعية", "Social responsibility"], ["المحافظة على الموارد", "Resource care"], ["اتركه فارغًا إن شئت", "Leave blank if you like"], ["مجالات يمكن تحسينها", "Room to improve"], ["تظهر مع جولة جديدة.", "Play again to reveal them."], ["صانع الأثر المتكامل", "The All-Round Changemaker"], ["أمامك يوم افتراضي.", "A virtual day is ahead."], ["إلى المشهد الختامي", "To the final scene"], ["غدًا قرارات جديدة.", "Tomorrow brings new decisions."], ["كيف تُحسب الأبعاد؟", "How are areas scored?"], ["تابع من حيث توقفت", "Continue"], ["اكشف تقرير تجربتك", "Reveal your report"], ["أنشئ تقرير تجربتي", "Create my report"], ["تعرّف على الفكرة", "About the idea"], ["الفئات المستفيدة", "Audience"], ["المفكّر المتأنّي", "The Careful Thinker"], ["بداية رحلة الوعي", "The Journey Begins"], ["أبرز نقاط القوة", "Strengths"], ["التفكير المسؤول", "Responsible thinking"], ["اسمك (اختياري)", "Your name (optional)"], ["الدخول دون اسم", "Skip the name"], ["تجربة افتراضية", "Virtual experience"], ["احترام الأنظمة", "Respect for rules"], ["المتحقق الرقمي", "The Digital Checker"], ["فرص للتحسين: ", "Could improve: "], ["الأثر المتوقع", "Expected impact"], ["العالم الرقمي", "Digital World"], ["الجار المبادر", "The Proactive Neighbour"], ["ابدأ التجربة", "Start"], ["ابدأ من جديد", "Start over"], ["تقرير تجربتك", "Your report"], ["الوعي الرقمي", "Digital awareness"], ["صديق الموارد", "The Resource Friend"], ["قبل أن تبدأ", "Before you begin"], ["نهاية اليوم", "End of the day"], ["أعد التجربة", "Play again"], ["مجموعك يصير", "Your total becomes"], ["حارس النظام", "The Rule Keeper"], ["الخط العادي", "Normal text"], ["تابع اليوم", "Continue the day"], ["مشهد ختامي", "Final scene"], ["لا شيء بعد", "nothing yet"], ["آلية العمل", "How it works"], ["تكبير الخط", "Larger text"], ["ابدأ يومك", "Start your day"], ["أثر قرارك", "Your impact"], ["المسؤولية", "Responsibility"], ["عن قَرار", "About QARAR"], ["المشكلة", "The problem"], ["الأهداف", "Goals"], ["المدينة", "The City"], ["المجتمع", "Community"], ["الموارد", "Resources"], ["وش لو؟", "What if?"], ["رفعه: ", "Raised by: "], ["لا شيء", "nothing"], ["تقرير ", "Report: "], ["تجربة ", "Player: "], ["الفكرة", "The idea"], ["قَرار", "QARAR"], ["الفصل", "Chapter"], ["اعرض تقريري", "View my report"], ["إغلاق", "Close"], ["الحل", "The solution"], ["بدل", "instead of"], ["، ", ", "]];
+function tr(t){if(LANG==='en')for(const[a,b]of UI)t=t.split(a).join(b);return t}
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';
+ SC.forEach((S,i)=>{const e=EN[i];S.title=e[0];S.text=e[1];S.o.forEach((o,k)=>{o.t=e[2+k*2];o.out=e[3+k*2]});for(const f in S.v||{})S.v[f]=EV[f]});}
 const MAX={};for(const k in DIM)MAX[k]=SC.reduce((a,s)=>a+Math.max(...s.o.map(o=>o.fx[k]||0)),0);
-const KEY='qarar_v2',$=(q)=>document.querySelector(q),app=$('#app');
+const KEY='qarar_v3',$=(q)=>document.querySelector(q),app=$('#app');
 let ST=load()||fresh();
 function fresh(){return{log:[],sc:{s:0,d:0,r:0,e:0,t:0},fl:{},name:''}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
-function reset(){ST=fresh();save();intro()}
+function again(){const prev=ST.fin?calc().p:ST.prev;ST=fresh();ST.prev=prev}
+function reset(){again();save();intro()}
 function bar(){$('#bar').style.width=(ST.log.length/SC.length*100)+'%'}
-function words(t){return t.split(' ').map((w,i)=>`<span style="animation-delay:${i*.07}s">${w} </span>`).join('')}
+function words(t){return tr(t).split(' ').map((w,i)=>`<span style="animation-delay:${i*.07}s">${w} </span>`).join('')}
 function layer(k){
  if(k=='city'){let b='<circle class="moon" cx="800" cy="70" r="34" fill="#E8E5F2" opacity=".85"/>';for(let i=0;i<16;i++){const h=70+(i*37)%110,x=i*62;b+=`<rect x="${x}" y="${300-h}" width="54" height="${h}" fill="#120f26"/>`;for(let j=0;j<5;j++)if((i+j)%3)b+=`<rect class="w" style="animation-delay:${(i+j)%5}s" x="${x+8+j%2*22}" y="${300-h+10+j*14}" width="6" height="6" fill="#43D9CE"/>`}return`<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice">${b}</svg>`}
  if(k=='digital'){let b='';for(let i=0;i<14;i++)b+=`<line x1="${i*75}" y1="0" x2="${i*75}" y2="400" stroke="#9475F5" stroke-opacity=".14"/><rect class="st" style="animation-delay:${-i*.9}s" x="${i*75-1}" y="0" width="2" height="90" fill="#43D9CE" opacity=".7"/>`;for(let j=0;j<6;j++)b+=`<line x1="0" y1="${j*70}" x2="1000" y2="${j*70}" stroke="#9475F5" stroke-opacity=".1"/>`;return`<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice">${b}</svg>`}
@@ -167,12 +188,12 @@ function bgFor(k,cls=''){return`<div class="bg ${k} ${cls}">${k=='intro'?layer('
 function intro(){
  $('#bar').style.width='0';
  const resume=ST.log.length>0&&ST.log.length<SC.length;
- app.innerHTML=bgFor('intro')+`<section class="scr"><h1 class="big">قَرار</h1><p class="en">QARAR</p><p class="slogan">قرار واحد قد يصنع فرقًا.</p><p class="lead">في كل يوم نتخذ عشرات القرارات، بعضها يبدو بسيطًا، لكنه قد يترك أثرًا يتجاوزنا. اليوم، أنت صاحب القرار.</p><div class="row"><button class="btn pri" id="go">${resume?'تابع من حيث توقفت':'ابدأ التجربة'}</button><button class="btn sec" id="ab">تعرّف على الفكرة</button></div>${resume?'<button class="btn sec" id="rs">ابدأ من جديد</button>':''}</section>`;
- $('#go').onclick=()=>resume?next():setup();$('#ab').onclick=about;if(resume)$('#rs').onclick=reset;
+ app.innerHTML=bgFor('intro')+`<section class="scr"><h1 class="big">قَرار</h1><p class="en">QARAR</p><p class="slogan">قرار واحد قد يصنع فرقًا.</p><p class="lead">في كل يوم نتخذ عشرات القرارات، بعضها يبدو بسيطًا، لكنه قد يترك أثرًا يتجاوزنا. اليوم، أنت صاحب القرار.</p><div class="row"><button class="btn pri" id="go">${resume?'تابع من حيث توقفت':'ابدأ التجربة'}</button><button class="btn sec" id="ab">تعرّف على الفكرة</button></div>${ST.fin?'<button class="btn sec" id="vr">اعرض تقريري</button>':''}${resume?'<button class="btn sec" id="rs">ابدأ من جديد</button>':''}</section>`;
+ $('#go').onclick=()=>resume?next():setup();$('#ab').onclick=about;if(ST.fin)$('#vr').onclick=result;if(resume)$('#rs').onclick=reset;
 }
 function setup(){
  app.innerHTML=bgFor('intro')+`<section class="scr"><h2>قبل أن تبدأ</h2><label for="nm" class="lead" style="margin:0">اسمك (اختياري)</label><input id="nm" maxlength="24" autocomplete="off" placeholder="اتركه فارغًا إن شئت"><ul class="rules"><li>أمامك يوم افتراضي.</li><li>ستواجه مواقف متنوعة.</li><li>كل قرار يؤثر في مسار الأحداث.</li><li>لا توجد إجابات شكلية؛ المهم فهم أثر القرار.</li><li>في النهاية ستحصل على تقرير عن تجربتك.</li></ul><button class="btn pri" id="st">ابدأ يومك</button><button class="btn sec" id="nn">الدخول دون اسم</button><p class="note">لا نطلب بريدًا ولا رقمًا ولا أي بيانات شخصية.</p></section>`;
- const go=n=>{ST=fresh();ST.name=n;save();next()};
+ const go=n=>{again();ST.name=n;save();next()};
  $('#st').onclick=()=>go($('#nm').value.trim());$('#nn').onclick=()=>go('');
 }
 function next(){
@@ -181,13 +202,14 @@ function next(){
  const prev=i?SC[i-1].c:0;
  if(SC[i].c!==prev){const c=CH[SC[i].c];
   app.innerHTML=bgFor(c.k)+`<section class="scr ch"><p class="en">الفصل ${SC[i].c}</p><h2 class="big">${c.n}</h2></section>`;
-  const t=setTimeout(()=>scene(i),1900);app.onclick=()=>{clearTimeout(t);app.onclick=null;scene(i)};
+  const go=()=>{clearTimeout(t);app.onclick=null;scene(i)};
+  const t=setTimeout(go,1900);setTimeout(()=>app.onclick=go,0);
  }else scene(i);
 }
 function scene(i){
  app.onclick=null;const S=SC[i],c=CH[S.c];let tx=S.text;
  if(S.v)for(const f in S.v)if(ST.fl[f])tx=S.v[f]+tx;
- const order=S.o.map((o,k)=>k).sort((a,b)=>((a*7+i*3)%5)-((b*7+i*3)%5));
+ const order=[0,1,2];for(let n=2;n>0;n--){const j=Math.floor(Math.random()*(n+1));[order[n],order[j]]=[order[j],order[n]]}
  app.innerHTML=bgFor(c.k)+`<section class="scr"><div class="tag"><span>الفصل ${S.c} · ${c.n}</span><b>${i+1} / ${SC.length}</b></div><h2>${S.title}</h2><p class="story">${words(tx)}</p><div class="paths" role="group" aria-label="خيارات القرار">${order.map((k,n)=>`<button class="path" data-k="${k}" style="animation-delay:${1.2+n*.25}s">${S.o[k].t}</button>`).join('')}</div></section>`;
  app.querySelectorAll('.path').forEach(b=>b.onclick=()=>pick(i,+b.dataset.k));
 }
@@ -196,22 +218,27 @@ function pick(i,k){
  const S=SC[i],o=S.o[k];ST.log.push(k);
  for(const d in o.fx)ST.sc[d]+=o.fx[d];
  if(o.fl)ST.fl[o.fl]=1;save();bar();
- const chips=Object.keys(o.fx).filter(d=>o.fx[d]>0).map(d=>`<span class="chip">+${o.fx[d]} ${DIM[d]}</span>`).join('')||'<span class="chip">لا نقاط في هذا القرار</span>';
  const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),900);
  const sc=app.querySelector('.scr');
- sc.querySelector('.paths').outerHTML=`<div class="out" aria-live="polite"><h3>أثر قرارك</h3><p>${o.out}</p><div class="chips">${chips}</div><button class="btn pri" id="nx">${i+1<SC.length?'تابع اليوم':'إلى المشهد الختامي'}</button></div>`;
+ sc.querySelector('.paths').outerHTML=`<div class="out" aria-live="polite"><h3>أثر قرارك</h3><p>${o.out}</p><button class="btn pri" id="nx">${i+1<SC.length?'تابع اليوم':'إلى المشهد الختامي'}</button></div>`;
  $('#nx').onclick=next;$('#nx').focus();
 }
 function calc(){
  const p={};let a=0,b=0;for(const k in DIM){p[k]=MAX[k]?Math.round(ST.sc[k]/MAX[k]*100):0;a+=ST.sc[k];b+=MAX[k]}
  const tot=Math.round(a/b*100),ks=Object.keys(DIM).sort((x,y)=>p[y]-p[x]);
- const R=tot>=70?{title:'صانع أثر هادئ',txt:'مالت قراراتك في هذا اليوم الافتراضي إلى المبادرة المدروسة، فكنت تسأل وتتحقق وتبلّغ قبل أن تتصرف.'}:tot>=40?{title:'قارئ المواقف',txt:'جمعت قراراتك بين خطوات مسؤولة وخطوات تحتاج إلى مراجعة، وهذا طبيعي في تجربة تكتشف فيها أثر كل خيار.'}:{title:'بداية رحلة الوعي',txt:'كشفت التجربة مواضع يمكن أن تتغير فيها زاوية النظر، وهذه الخطوة الأولى لفهم أثر القرارات الصغيرة.'};
+ const A={s:['الجار المبادر','أقوى ما ظهر في يومك انتباهك للناس من حولك.'],d:['المتحقق الرقمي','تميّزت بالتأنّي قبل النشر والضغط على الروابط.'],r:['حارس النظام','ملت إلى حفظ حقوق الجميع بالتعليمات والجهات المسؤولة.'],e:['صديق الموارد','برز حرصك على الماء والطعام ونظافة المكان.'],t:['المفكّر المتأنّي','كنت توازن بين العواقب قبل أن تختار.']};
+ const q=Math.min(...Object.values(p))>=80?['صانع الأثر المتكامل','حافظت على توازن عالٍ في الأبعاد الخمسة كلها.']:tot<35?['بداية رحلة الوعي','كشفت التجربة مواضع يمكن أن تتغير فيها زاوية النظر.']:A[ks[0]],R={title:q[0],txt:q[1]};
  return{p,tot,top:ks.slice(0,2),low:ks.slice(-2),R}
 }
 function finale(){
  const r=calc();ST.fin=1;save();
- let t=r.tot>=70?'في آخر اليوم تعود إلى الحديقة نفسها فتجد الساحة أنظف مما كانت، ويلوّح لك جار تعرّفت عليه اليوم. تدرك أن القرارات الصغيرة امتدت أبعد منك.':r.tot>=40?'في آخر اليوم تجلس لتراجع ما حدث. بعض قراراتك كانت قريبة مما تريد، وبعضها تتمنى لو اتخذته بشكل مختلف. وغدًا فرصة جديدة.':'في آخر اليوم تجلس لتراجع ما حدث، وتلاحظ أن بعض المواقف مرّت قبل أن تفكر في أثرها. لا بأس؛ ما اكتشفته اليوم بداية الانتباه.';
- if(ST.fl.shame)t+=' وتتذكر صورة الحديقة التي نشرتها صباحًا، وتفكر كيف كان يمكن أن يتغير الموقف لو بدأ بحوار.';
+ const did=n=>ST.log[AR.indexOf(n)];
+ let t='في آخر اليوم تجلس لتراجع ما حدث. ';
+ t+=did('مبادرة الحي')===1?'تمرّ بالساحة فتجدها أنظف، وأنت ممن شاركوا في ذلك. ':'تمرّ بالساحة وتفكر كيف يمكنك المشاركة في المرة القادمة. ';
+ if(did('الطالب الجديد')===0)t+='وتصلك رسالة شكر من الطالب الجديد. ';
+ if(ST.fl.rumor)t+='وما زالت مجموعة العائلة تتحدث عن الخبر الذي لم يكن صحيحًا. ';
+ if(ST.fl.shame)t+='وتتذكر الصورة التي نشرتها، وكيف كان الحوار سيغيّر الموقف. ';
+ t+='غدًا قرارات جديدة.';
  app.innerHTML=bgFor('duty')+`<section class="scr"><div class="tag"><span>مشهد ختامي</span></div><h2>نهاية اليوم</h2><p class="story">${words(t)}</p><button class="btn pri" id="fr">اكشف تقرير تجربتك</button></section>`;
  $('#fr').onclick=result;$('#fr').focus();
 }
@@ -219,17 +246,31 @@ function result(){
  const r=calc(),cx=150,cy=150,K=Object.keys(DIM),pt=(i,v)=>{const a=-Math.PI/2-i*2*Math.PI/5;return[cx+Math.cos(a)*110*v,cy+Math.sin(a)*110*v]};
  const ring=v=>`<polygon points="${K.map((k,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="#9475F5" stroke-opacity=".3"/>`;
  const lab=K.map((k,i)=>{const[x,y]=pt(i,1.2);return`<text x="${x}" y="${y}" text-anchor="middle">${DIM[k]} ${r.p[k]}%</text>`}).join('');
- const svg=`<svg class="radar" viewBox="-30 0 360 310" role="img" aria-label="مخطط الأبعاد الخمسة">${ring(.33)}${ring(.66)}${ring(1)}${K.map((k,i)=>`<line x1="150" y1="150" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="#9475F5" stroke-opacity=".25"/>`).join('')}<polygon class="v" points="${K.map((k,i)=>pt(i,Math.max(.04,r.p[k]/100)).join(',')).join(' ')}"/>${lab}</svg>`;
- const log=ST.log.map((k,i)=>`<li><b>${SC[i].title}:</b> ${SC[i].o[k].t}</li>`).join('');
- app.innerHTML=bgFor('duty','top')+`<section class="scr"><p class="en" style="margin:0">${ST.name?'تقرير '+ST.name:'تقرير تجربتك'}</p><h2 class="title">${r.R.title}</h2><p class="lead" style="margin:0 0 6px">${r.R.txt}</p>${svg}<div class="cols"><div><h4>أبرز نقاط القوة</h4><p>${DIM[r.top[0]]} و${DIM[r.top[1]]}.</p></div><div><h4>مجالات يمكن تحسينها</h4><p>${DIM[r.low[1]]} و${DIM[r.low[0]]}.</p></div><div style="grid-column:1/-1"><h4>ما الذي يربط قراراتك بالمجتمع؟</h4><p>القرار الصغير يتكرر عند كثيرين فيتحول إلى سلوك عام. حين تسأل قبل أن تساعد، وتتحقق قبل أن تنشر، وتبلّغ قبل أن تغادر، فأنت تصنع بيئة أكثر أمانًا لمن حولك. هذا التقرير يصف قراراتك في تجربة افتراضية فقط، ولا يحكم عليك كشخص.</p></div></div><h4 style="color:var(--p);margin:0 0 8px;font-weight:600">قراراتك في هذا اليوم</h4><ul class="log">${log}</ul><div class="row"><button class="btn pri" id="rp">أنشئ تقرير تجربتي</button><button class="btn sec" id="rt">أعد التجربة</button></div></section>`;
+ const svg=`<svg class="radar" viewBox="-30 0 360 310" role="img" aria-label="مخطط الأبعاد الخمسة">${ring(.33)}${ring(.66)}${ring(1)}${K.map((k,i)=>`<line x1="150" y1="150" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="#9475F5" stroke-opacity=".25"/>`).join('')}${ST.prev?`<polygon points="${K.map((k,i)=>pt(i,Math.max(.04,ST.prev[k]/100)).join(',')).join(' ')}" fill="none" stroke="#E8E5F2" stroke-width="1.5" stroke-dasharray="5 5"/>`:''}<polygon class="v" points="${K.map((k,i)=>pt(i,Math.max(.04,r.p[k]/100)).join(',')).join(' ')}"/>${lab}</svg>`;
+ const log=ST.log.map((k,i)=>`<li><b>${SC[i].title}:</b> ${SC[i].o[k].t} <button class="wi" data-i="${i}">وش لو؟</button></li>`).join('');
+ app.innerHTML=bgFor('duty','top')+`<section class="scr"><p class="en" style="margin:0">${ST.name?'تقرير '+ST.name:'تقرير تجربتك'}</p><h2 class="title">${r.R.title}</h2><p class="lead" style="margin:0 0 6px">${r.R.txt}</p>${svg}${ST.prev?'<p class="note" style="text-align:center">الخط المتقطع: جولتك السابقة.</p>':''}<div style="margin:16px 0">${K.map(d=>why(d,r.p[d])).join('')}</div><div class="cols"><div><h4>أبرز نقاط القوة</h4><p>${r.top.filter(d=>r.p[d]>=50).map(d=>DIM[d]).join('، ')||'تظهر مع جولة جديدة.'}</p></div><div><h4>مجالات يمكن تحسينها</h4><p>${Object.keys(DIM).filter(d=>r.p[d]<70).map(d=>DIM[d]).join('، ')||'لا يوجد بُعد أقل من 70٪ في هذه الجولة.'}</p></div><div style="grid-column:1/-1"><h4>ما الذي يربط قراراتك بالمجتمع؟</h4><p>القرار الصغير يتكرر عند كثيرين فيتحول إلى سلوك عام. حين تسأل قبل أن تساعد، وتتحقق قبل أن تنشر، وتبلّغ قبل أن تغادر، فأنت تصنع بيئة أكثر أمانًا لمن حولك. هذا التقرير يصف قراراتك في تجربة افتراضية فقط، ولا يحكم عليك كشخص.</p></div></div><h4 style="color:var(--p);margin:0 0 8px;font-weight:600">قراراتك في هذا اليوم</h4><ul class="log">${log}</ul><div class="row"><button class="btn pri" id="rp">أنشئ تقرير تجربتي</button><button class="btn sec" id="rt">أعد التجربة</button></div></section>`;
+ app.querySelectorAll('.wi').forEach(b=>b.onclick=()=>whatIf(+b.dataset.i));
  $('#rp').onclick=()=>report(r);$('#rt').onclick=reset;
+}
+function why(d,v){
+ const up=[],miss=[];ST.log.forEach((k,i)=>{const got=SC[i].o[k].fx[d]||0,m=Math.max(...SC[i].o.map(o=>o.fx[d]||0));if(m)(got===m?up:miss).push(SC[i].title)});
+ return`<details class="why"><summary>${DIM[d]}: ${v}%</summary><p>رفعه: ${up.join('، ')||'لا شيء بعد'}</p><p>فرص للتحسين: ${miss.join('، ')||'لا شيء'}</p></details>`;
+}
+function whatIf(i){
+ const S=SC[i],mine=ST.log[i],now=calc().tot,max=Object.values(MAX).reduce((a,b)=>a+b,0),sum=o=>Object.values(o.fx).reduce((a,b)=>a+b,0),cur=Object.values(ST.sc).reduce((a,b)=>a+b,0);
+ const alt=S.o.map((o,k)=>k===mine?'':`<h3>${o.t}</h3><p>${o.out}</p><p class="note" style="margin:4px 0">مجموعك يصير ${Math.round((cur-sum(S.o[mine])+sum(o))/max*100)}% بدل ${now}%</p>`).join('');
+ sheet(`<h2>وش لو؟</h2><p>${S.title}</p>${alt}`);
+}
+function sheet(html){
+ const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div>${html}<br><button class="btn sec">إغلاق</button></div>`;
+ document.body.appendChild(s);const b=s.querySelector('button');b.onclick=()=>s.remove();b.focus();
 }
 async function report(r){
  try{await document.fonts.ready}catch(e){}
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='Alexandria,Tahoma,sans-serif';
  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#090B16');g.addColorStop(1,'#211B3D');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  x.fillStyle='#9475F533';x.beginPath();x.arc(900,150,260,0,7);x.fill();
- x.direction='rtl';x.textAlign='center';
+ x.direction=LANG==='en'?'ltr':'rtl';const ft=x.fillText.bind(x);x.fillText=(t,a,b)=>ft(tr(t),a,b,900);x.textAlign='center';
  x.fillStyle='#43D9CE';x.font='600 40px '+F;x.fillText('قَرار | QARAR',540,120);
  x.fillStyle='#E8E5F2';x.font='800 84px '+F;x.fillText(r.R.title,540,290);
  x.font='300 34px '+F;x.fillStyle='#E8E5F2cc';x.fillText(ST.name?'تجربة '+ST.name:'تجربة افتراضية',540,360);
@@ -242,9 +283,16 @@ async function report(r){
 }
 function about(){
  const s=document.createElement('div');s.className='sheet';
- s.innerHTML=`<div><h2>عن قَرار</h2><h3>الفكرة</h3><p>محاكاة تفاعلية تعيش فيها يومًا افتراضيًا داخل المجتمع وتتخذ قرارات في مواقف يومية.</p><h3>المشكلة</h3><p>التوعية بالمواطنة المسؤولة تُقدَّم غالبًا قراءةً وحفظًا، بينما نحتاج إلى فهم أثر قراراتنا في مواقف واقعية.</p><h3>الحل</h3><p>تحويل التوعية إلى تجربة: تختار، ترى الأثر، ثم تقرأ تقريرًا عن قراراتك.</p><h3>الأهداف</h3><p>تعزيز المسؤولية الاجتماعية والوعي الرقمي واحترام الأنظمة والمحافظة على الموارد والتفكير النقدي.</p><h3>الفئات المستفيدة</h3><p>الطلاب والشباب وكل من يهتم بالمواطنة المسؤولة.</p><h3>الأثر المتوقع</h3><p>أن يتأمل المستخدم قراراته اليومية. لا ندّعي نتائج محققة قبل وجود بيانات حقيقية.</p><h3>آلية العمل</h3><p>مواقف قصيرة، ثم قرار، ثم تفسير، ثم تقرير بخمسة أبعاد يمكن حفظه كصورة.</p><br><button class="btn sec" id="cl">إغلاق</button></div>`;
+ s.innerHTML=`<div><h2>عن قَرار</h2><h3>الفكرة</h3><p>محاكاة تفاعلية تعيش فيها يومًا افتراضيًا داخل المجتمع وتتخذ قرارات في مواقف يومية.</p><h3>المشكلة</h3><p>التوعية بالمواطنة المسؤولة تُقدَّم غالبًا قراءةً وحفظًا، بينما نحتاج إلى فهم أثر قراراتنا في مواقف واقعية.</p><h3>الحل</h3><p>تحويل التوعية إلى تجربة: تختار، ترى الأثر، ثم تقرأ تقريرًا عن قراراتك.</p><h3>الأهداف</h3><p>تعزيز المسؤولية الاجتماعية والوعي الرقمي واحترام الأنظمة والمحافظة على الموارد والتفكير النقدي.</p><h3>الفئات المستفيدة</h3><p>الطلاب والشباب وكل من يهتم بالمواطنة المسؤولة.</p><h3>الأثر المتوقع</h3><p>أن يتأمل المستخدم قراراته اليومية. لا ندّعي نتائج محققة قبل وجود بيانات حقيقية.</p><h3>آلية العمل</h3><p>مواقف قصيرة، ثم قرار، ثم تفسير، ثم تقرير بخمسة أبعاد يمكن حفظه كصورة.</p><h3>كيف تُحسب الأبعاد؟</h3><p>لكل خيار نقاط في بُعد أو أكثر. نسبة كل بُعد هي نقاطك مقسومة على أعلى نقاط ممكنة فيه. النسب تصف اختياراتك في المحاكاة فقط وليست مقياسًا علميًا للشخصية.</p><br><button class="btn sec" id="cl">إغلاق</button></div>`;
  document.body.appendChild(s);$('#cl').onclick=()=>s.remove();$('#cl').focus();
 }
+const fz=document.createElement('button');fz.className='fz';fz.textContent='تكبير الخط';
+fz.onclick=()=>{const big=document.body.style.zoom!=='1.2';document.body.style.zoom=big?'1.2':'1';fz.textContent=big?'الخط العادي':'تكبير الخط'};
+document.body.appendChild(fz);
+const lg=document.createElement('button');lg.className='fz lg';lg.textContent=LANG==='en'?'العربية':'English';
+lg.onclick=()=>{try{localStorage.setItem('qarar_lang',LANG==='en'?'ar':'en')}catch(e){}location.reload()};document.body.appendChild(lg);
+function walk(n){if(n===lg)return;if(n.nodeType===3){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else{if(n.placeholder)n.placeholder=tr(n.placeholder);n.childNodes.forEach(walk)}}
+if(LANG==='en'){new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true});walk(document.body)}
 document.addEventListener('keydown',e=>{const b=document.querySelectorAll('.path');if(b.length&&/^[1-3]$/.test(e.key)){const n=b[+e.key-1];n&&n.click()}});
 bar();intro();
 </script>
